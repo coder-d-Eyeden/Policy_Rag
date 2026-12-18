@@ -1,0 +1,11 @@
+.streamlit/secrets.toml
+*.py[cod]
+__pycache__/
+venv/
+.venv/
+.env
+uploads/
+storage/
+db.sqlite3
+chroma_db/
+venv_lite/

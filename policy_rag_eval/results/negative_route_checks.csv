@@ -1,0 +1,6 @@
+id,expected,observed,pass
+N14,out_of_scope_period,out_of_scope_period,True
+N15,out_of_scope_period,out_of_scope_period,True
+N16,out_of_scope_period,out_of_scope_period,True
+AMB01,clarification,clarification,True
+AMB02,clarification,clarification,True

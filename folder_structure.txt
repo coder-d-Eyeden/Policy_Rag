@@ -1,0 +1,160 @@
+project/
+├── .env
+├── README.md
+├── attachments.py
+├── build.sh
+├── chroma_db
+│   ├── 7b35867e-345b-432d-9646-9ba28dae5927
+│   │   ├── data_level0.bin
+│   │   ├── header.bin
+│   │   ├── index_metadata.pickle
+│   │   ├── length.bin
+│   │   └── link_lists.bin
+│   └── chroma.sqlite3
+├── citation.py
+├── db.sqlite3
+├── eval_questions.json
+├── eval_questions1.json
+├── eval_report.csv
+├── eval_report.json
+├── eval_report_100.csv
+├── evaluate_rag.py
+├── formatting.py
+├── government_orders.py
+├── ignore
+│   ├── Sample Question Answer_new.pdf
+│   ├── comands.txt
+│   ├── eval_report.json
+│   └── prev_eval
+│       ├── eval_questions.json
+│       ├── eval_questions1.json
+│       ├── eval_questions_first.json
+│       ├── eval_questions_last.json
+│       ├── eval_report.json
+│       ├── eval_report1.json
+│       ├── eval_report_first.json
+│       ├── eval_report_first_b.json
+│       ├── eval_report_last.json
+│       ├── eval_report_v1.json
+│       └── evaluate_ragas.py
+├── manage.py
+├── new.py
+├── others
+│   ├── RAG_IMPL_Aug31.ipynb
+│   ├── RAG_PIPELINE_Sep9.ipynb
+│   ├── WBCSC_Act_1978.pdf
+│   ├── adaptive_rag.ipynb
+│   ├── documents
+│   │   ├── compendium_vol_I.pdf
+│   │   ├── compendium_vol_II.pdf
+│   │   └── compendium_vol_III.pdf
+│   ├── internship_test1.ipynb
+│   ├── live.pdf
+│   ├── metadata.py
+│   ├── ocr
+│   │   ├── COMPREHENSIVE OCR PERFORMANCE EVALUATION REPORT.docx
+│   │   ├── COMPREHENSIVE OCR PERFORMANCE EVALUATION REPORT.pdf
+│   │   ├── OCR_Evaluation_Final.docx
+│   │   ├── OCR_Evaluation_Final.pdf
+│   │   ├── data_for_ocr
+│   │   │   ├── 106.jpg.jpeg
+│   │   │   ├── notice.pdf
+│   │   │   ├── notification_and_govt_order.pdf
+│   │   │   ├── pg44.jpg.jpeg
+│   │   │   ├── pg51.jpg.jpeg
+│   │   │   ├── pg67.jpg.jpeg
+│   │   │   └── table.pdf
+│   │   ├── ocr_eval.ipynb
+│   │   ├── ocr_output
+│   │   │   ├── d1_docling.txt
+│   │   │   ├── d1_doctr.txt
+│   │   │   ├── d1_easyocr.txt
+│   │   │   ├── d1_paddle.txt
+│   │   │   ├── d1_rapidocr.txt
+│   │   │   ├── d1_tesseract.txt
+│   │   │   ├── d2_docling.txt
+│   │   │   ├── d2_doctr.txt
+│   │   │   ├── d2_easyocr.txt
+│   │   │   ├── d2_paddle.txt
+│   │   │   ├── d2_rapidocr.txt
+│   │   │   ├── d2_tesseract.txt
+│   │   │   ├── d3_docling.txt
+│   │   │   ├── d3_doctr.txt
+│   │   │   ├── d3_easyocr.txt
+│   │   │   ├── d3_paddle.txt
+│   │   │   ├── d3_rapidocr.txt
+│   │   │   └── d3_tesseract.txt
+│   │   ├── ocr_report.docx
+│   │   └── ocr_report.pdf
+│   ├── parent_child.ipynb
+│   ├── reports
+│   │   ├── MOM-17AUG.docx
+│   │   ├── MOM-17AUG.pdf
+│   │   ├── Questions for discussion.docx
+│   │   ├── Questions for discussion.pdf
+│   │   ├── sample_questions.docx
+│   │   └── sample_questions.pdf
+│   ├── semantic.ipynb
+│   └── test.pdf
+├── pdf_processing.py
+├── prev_evaluate_rag.py
+├── rag_ui
+│   ├── __init__.py
+│   ├── asgi.py
+│   ├── settings.py
+│   ├── urls.py
+│   └── wsgi.py
+├── rag_utils.py
+├── ragapp
+│   ├── __init__.py
+│   ├── admin.py
+│   ├── apps.py
+│   ├── management
+│   │   └── commands
+│   │       ├── backfill_gos.py
+│   │       └── build_vectorstores.py
+│   ├── models.py
+│   ├── static
+│   │   └── ragapp
+│   │       ├── css
+│   │       │   └── app.css
+│   │       └── img
+│   │           └── wb_emblem.png
+│   ├── templates
+│   │   └── ragapp
+│   │       ├── index.html
+│   │       └── repository.html
+│   ├── urls.py
+│   └── views.py
+├── requirements.txt
+├── sample.env
+├── uploads
+│   ├── 3e1d079d0adf4da9976275c449594e18_compendium_vol_I.pdf
+│   ├── eval_report.csv
+│   └── f7b5ccd12e8744a8ac297fb83b736ab8_compendium_vol_II.pdf
+├── vectorstores
+│   └── vs_others
+│       └── documents
+│           ├── compendium_vol_I.pdf
+│           │   ├── 28beb0fc-d4dc-48d5-ac9e-878ff8153163
+│           │   │   ├── data_level0.bin
+│           │   │   ├── header.bin
+│           │   │   ├── length.bin
+│           │   │   └── link_lists.bin
+│           │   └── chroma.sqlite3
+│           ├── compendium_vol_II.pdf
+│           │   ├── c09b00e5-012d-4c15-9837-10d6f79b7c7e
+│           │   │   ├── data_level0.bin
+│           │   │   ├── header.bin
+│           │   │   ├── length.bin
+│           │   │   └── link_lists.bin
+│           │   └── chroma.sqlite3
+│           └── compendium_vol_III.pdf
+│               ├── chroma.sqlite3
+│               └── e9850af5-2393-46d5-83f0-c41e783407ed
+│                   ├── data_level0.bin
+│                   ├── header.bin
+│                   ├── length.bin
+│                   └── link_lists.bin
+├── wbsr.json
+└── workflow.md

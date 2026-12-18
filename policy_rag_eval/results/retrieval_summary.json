@@ -1,0 +1,56 @@
+{
+  "n_positive_queries": 18,
+  "n_explicit_branch_queries": 5,
+  "metrics": {
+    "baseline": {
+      "hit_at_1": 0.7222,
+      "hit_at_5": 0.8333,
+      "recall_at_5": 0.7389,
+      "recall_at_10": 0.8611,
+      "known_page_precision_at_5": 0.2333,
+      "reciprocal_rank_at_10": 0.777,
+      "branch_precision_at_5": 0.32,
+      "latency_ms": 3.1972
+    },
+    "title": {
+      "hit_at_1": 0.5556,
+      "hit_at_5": 0.9444,
+      "recall_at_5": 0.8944,
+      "recall_at_10": 0.9167,
+      "known_page_precision_at_5": 0.2667,
+      "reciprocal_rank_at_10": 0.7148,
+      "branch_precision_at_5": 0.56,
+      "latency_ms": 3.89
+    },
+    "filtered": {
+      "hit_at_1": 0.5556,
+      "hit_at_5": 0.9444,
+      "recall_at_5": 0.8944,
+      "recall_at_10": 0.9444,
+      "known_page_precision_at_5": 0.2667,
+      "reciprocal_rank_at_10": 0.7148,
+      "branch_precision_at_5": 1.0,
+      "latency_ms": 3.0739
+    },
+    "expanded": {
+      "hit_at_1": 0.5556,
+      "hit_at_5": 0.9444,
+      "recall_at_5": 0.9222,
+      "recall_at_10": 0.9444,
+      "known_page_precision_at_5": 0.2778,
+      "reciprocal_rank_at_10": 0.6778,
+      "branch_precision_at_5": 1.0,
+      "latency_ms": 4.8039
+    },
+    "phrase": {
+      "hit_at_1": 0.7778,
+      "hit_at_5": 0.8333,
+      "recall_at_5": 0.8111,
+      "recall_at_10": 0.9444,
+      "known_page_precision_at_5": 0.2556,
+      "reciprocal_rank_at_10": 0.8089,
+      "branch_precision_at_5": 1.0,
+      "latency_ms": 5.045
+    }
+  }
+}

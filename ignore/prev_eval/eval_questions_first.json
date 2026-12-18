@@ -1,0 +1,42 @@
+[
+  {
+    "id": "Q1",
+    "_category": "Recruitment & Appointment",
+    "question": "What are the prescribed recruitment rules for direct recruitment of Assistant Professors in Engineering and Technology faculties, and what qualifications and conditions must institutions follow?",
+    "expected_pdf_pages": [462, 463, 464],
+    "expected_go_keywords": ["Assistant Professor", "Engineering", "Technology", "direct recruitment"],
+    "should_answer": true
+  },
+  {
+    "id": "Q2",
+    "_category": "Recruitment & Appointment",
+    "question": "What rules are prescribed for direct recruitment of Associate Professors and Professors in Engineering and Technology faculties, and how do they differ from the rules for Assistant Professors?",
+    "expected_pdf_pages": [473, 474, 475, 476],
+    "expected_go_keywords": ["Associate Professor", "Professor", "Engineering", "Technology"],
+    "should_answer": true
+  },
+  {
+    "id": "Q3",
+    "_category": "Reservation & Disability",
+    "question": "What provisions does the Compendium make for persons with disabilities in higher educational institutions, and what specific facilities or relaxations should institutions provide?",
+    "expected_pdf_pages": [597, 598],
+    "expected_go_keywords": ["persons with disabilities", "State-aided", "facilities"],
+    "should_answer": true
+  },
+  {
+    "id": "Q4",
+    "_category": "Reservation & Disability",
+    "question": "How does the Compendium address reservation for persons with disabilities in admission, and what procedure should institutions follow to implement it?",
+    "expected_pdf_pages": [562, 563, 564, 565, 566, 567, 568, 569, 570, 571],
+    "expected_go_keywords": ["reservation", "disability", "admission", "procedure"],
+    "should_answer": true
+  },
+  {
+    "id": "Q5",
+    "_category": "Admissions",
+    "question": "What are the rules regarding residential/domicile certificates for students, and who is authorised to issue such certificates for admission-related purposes?",
+    "expected_pdf_pages": [572, 573, 574, 575, 576],
+    "expected_go_keywords": ["residential certificate", "domicile", "issuing authority"],
+    "should_answer": true
+  }
+]

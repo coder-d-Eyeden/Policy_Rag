@@ -1,0 +1,62 @@
+[
+  {
+    "pdf": "compendium_vol_I.pdf",
+    "chunks": 272,
+    "metadata_counts": {
+      "Date": 272,
+      "Doc Name": 272,
+      "Order No": 272,
+      "Page No.": 272,
+      "SI\nNo": 272,
+      "Subject": 272,
+      "book_page": 272,
+      "chroma:document": 272,
+      "chunk": 272,
+      "chunk_book_pages": 272,
+      "chunk_pages": 272,
+      "new_id": 272,
+      "pdf_page_index": 272
+    },
+    "branch_code_present": 0
+  },
+  {
+    "pdf": "compendium_vol_II.pdf",
+    "chunks": 337,
+    "metadata_counts": {
+      "Date": 337,
+      "Doc Name": 337,
+      "Order No": 337,
+      "Page No.": 337,
+      "Si\nNo": 337,
+      "Subject": 337,
+      "book_page": 337,
+      "chroma:document": 337,
+      "chunk": 337,
+      "chunk_book_pages": 337,
+      "chunk_pages": 337,
+      "new_id": 337,
+      "pdf_page_index": 337
+    },
+    "branch_code_present": 0
+  },
+  {
+    "pdf": "compendium_vol_III.pdf",
+    "chunks": 204,
+    "metadata_counts": {
+      "Date": 204,
+      "Doc Name": 204,
+      "Order No": 204,
+      "Page No.": 204,
+      "SI\nNo": 204,
+      "Subject": 204,
+      "book_page": 204,
+      "chroma:document": 204,
+      "chunk": 204,
+      "chunk_book_pages": 204,
+      "chunk_pages": 204,
+      "new_id": 204,
+      "pdf_page_index": 204
+    },
+    "branch_code_present": 0
+  }
+]

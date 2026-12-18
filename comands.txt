@@ -1,0 +1,3 @@
+python -c "import os; print(os.getenv('HF_TOKEN'))"
+python eval/prev_evaluate_rag.py --vs-dir "vectorstores\vs_others\documents\compendium_vol_I.pdf"
+python eval/evaluate_rag.py --questions eval/eval_questions.json --csv-out eval/eval_report.csv --json-out eval/eval_report.json

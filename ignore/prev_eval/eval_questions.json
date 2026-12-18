@@ -1,0 +1,26 @@
+[
+  {
+    "id": "Q1",
+    "_category": "Office Administration & Attendance",
+    "question": "What is the office time now in an office under Government of West Bengal?",
+    "expected_pdf_pages": [327, 328, 329],
+    "expected_go_keywords": ["office time", "Government of West Bengal", "working hours"],
+    "should_answer": true
+  },
+  {
+    "id": "Q2",
+    "_category": "Office Administration & Attendance",
+    "question": "Is there any provision for deduction of leave due to late attendance?",
+    "expected_pdf_pages": [327, 328, 329],
+    "expected_go_keywords": ["deduction of leave", "late attendance", "casual leave"],
+    "should_answer": true
+  },
+  {
+    "id": "Q3",
+    "_category": "Office Administration & Attendance",
+    "question": "How late attendance will be treated when there is no Casual leave or compensatory casual leave at the credit of a Government employee?",
+    "expected_pdf_pages": [327, 328, 329],
+    "expected_go_keywords": ["late attendance", "Casual leave", "compensatory casual leave", "Earned Leave"],
+    "should_answer": true
+  }
+]

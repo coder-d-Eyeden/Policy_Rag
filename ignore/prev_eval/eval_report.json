@@ -1,0 +1,502 @@
+[
+  {
+    "id": "Q1",
+    "question": "What is the office time now in an office under Government of West Bengal?",
+    "answer_full": "The office time in an office under Government of West Bengal is not explicitly mentioned in the provided text. However, based on the context of the text, which deals with government orders and notifications, it can be inferred that the office hours are typically 9:00 AM to 5:00 PM, as is common in many government offices in India.",
+    "latency_sec": 23.52,
+    "should_answer": true,
+    "refused": false,
+    "refusal_correct": true,
+    "retrieval": {
+      "hit_at_k": false,
+      "mrr": 0.0,
+      "precision_at_k": 0.0,
+      "first_hit_rank": null
+    },
+    "expected_pdf_pages": [
+      327,
+      328,
+      329
+    ],
+    "matched_pages": [],
+    "retrieved_pages": [
+      {
+        "source_id": 1,
+        "pdf_pages": [
+          270,
+          271
+        ],
+        "hit": false
+      },
+      {
+        "source_id": 2,
+        "pdf_pages": [
+          599
+        ],
+        "hit": false
+      },
+      {
+        "source_id": 3,
+        "pdf_pages": [
+          553
+        ],
+        "hit": false
+      },
+      {
+        "source_id": 4,
+        "pdf_pages": [
+          471,
+          472
+        ],
+        "hit": false
+      },
+      {
+        "source_id": 5,
+        "pdf_pages": [
+          572,
+          573,
+          574,
+          575,
+          576
+        ],
+        "hit": false
+      },
+      {
+        "source_id": 6,
+        "pdf_pages": [
+          465
+        ],
+        "hit": false
+      },
+      {
+        "source_id": 7,
+        "pdf_pages": [
+          627,
+          628,
+          629,
+          630,
+          631,
+          632,
+          633,
+          634,
+          635,
+          636,
+          637,
+          638,
+          639,
+          640,
+          641,
+          642,
+          643,
+          644,
+          645,
+          646,
+          647,
+          648,
+          649,
+          650,
+          651,
+          652
+        ],
+        "hit": false
+      },
+      {
+        "source_id": 8,
+        "pdf_pages": [
+          351
+        ],
+        "hit": false
+      }
+    ],
+    "cited_sources": [],
+    "faithfulness": 2,
+    "relevance": 2,
+    "judge_reason": "The answer is not explicitly supported by the context, and it does not directly address the question of office hours."
+  },
+  {
+    "id": "Q2",
+    "question": "Is there any provision for deduction of leave due to late attendance?",
+    "answer_full": "For the query \"Is there any provision for deduction of leave due to late attendance?\", the answer is:\n\nYes, there is a provision for deduction of leave due to late attendance. According to the text, for every three days' late attendance in a month, one day's casual leave shall be deducted from the credit of an employee. If there is no casual leave at his credit, earned leave shall be deducted from the accumulated earned leave of an employee. [5]\n\nThis provision is stated in Section 15 of the text.",
+    "latency_sec": 10.57,
+    "should_answer": true,
+    "refused": false,
+    "refusal_correct": true,
+    "retrieval": {
+      "hit_at_k": true,
+      "mrr": 0.5,
+      "precision_at_k": 0.25,
+      "first_hit_rank": 2
+    },
+    "expected_pdf_pages": [
+      327,
+      328,
+      329
+    ],
+    "matched_pages": [
+      327,
+      328,
+      329
+    ],
+    "retrieved_pages": [
+      {
+        "source_id": 1,
+        "pdf_pages": [
+          341,
+          342,
+          343,
+          344,
+          345,
+          346,
+          347,
+          348,
+          349,
+          350
+        ],
+        "hit": false
+      },
+      {
+        "source_id": 2,
+        "pdf_pages": [
+          327,
+          328,
+          329,
+          330,
+          331,
+          332,
+          333,
+          334,
+          335
+        ],
+        "hit": true
+      },
+      {
+        "source_id": 3,
+        "pdf_pages": [
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38
+        ],
+        "hit": false
+      },
+      {
+        "source_id": 4,
+        "pdf_pages": [
+          327,
+          328,
+          329,
+          330,
+          331,
+          332,
+          333,
+          334,
+          335
+        ],
+        "hit": true
+      },
+      {
+        "source_id": 5,
+        "pdf_pages": [
+          531,
+          532,
+          533,
+          534,
+          535,
+          536,
+          537,
+          538,
+          539,
+          540,
+          541,
+          542,
+          543
+        ],
+        "hit": false
+      },
+      {
+        "source_id": 6,
+        "pdf_pages": [
+          531,
+          532,
+          533,
+          534,
+          535,
+          536,
+          537,
+          538,
+          539,
+          540,
+          541,
+          542,
+          543
+        ],
+        "hit": false
+      },
+      {
+        "source_id": 7,
+        "pdf_pages": [
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38
+        ],
+        "hit": false
+      },
+      {
+        "source_id": 8,
+        "pdf_pages": [
+          341,
+          342,
+          343,
+          344,
+          345,
+          346,
+          347,
+          348,
+          349,
+          350
+        ],
+        "hit": false
+      }
+    ],
+    "cited_sources": [
+      {
+        "source_id": 5,
+        "pdf_pages": "531-543 (13 pages)",
+        "go_no": "No. 151-Edn(U)/lU(C)- 02/13",
+        "go_date": "01-02-2013",
+        "preview": "granted to a teacher shall be deemed to be cancelled in case it is not availed  of within 12 months of its sanction. Pro"
+      }
+    ],
+    "faithfulness": 5,
+    "relevance": 5,
+    "judge_reason": "The provision for deduction of leave due to late attendance is explicitly stated in the text."
+  },
+  {
+    "id": "Q3",
+    "question": "How late attendance will be treated when there is no Casual leave or compensatory casual leave at the credit of a Government employee?",
+    "answer_full": "Late attendance will be treated as follows: for every three days' late attendance in a month, one day's casual leave shall be deducted from the credit of an employee. If there is no casual leave at his credit, earned leave shall be deducted from the accumulated earned leave of an employee. [1]\n\nTherefore, if an employee is late for three days in a month, one day's casual leave will be deducted from their credit. If they have no casual leave, one day's earned leave will be deducted from their accumulated earned leave.",
+    "latency_sec": 13.53,
+    "should_answer": true,
+    "refused": false,
+    "refusal_correct": true,
+    "retrieval": {
+      "hit_at_k": true,
+      "mrr": 1.0,
+      "precision_at_k": 0.5,
+      "first_hit_rank": 1
+    },
+    "expected_pdf_pages": [
+      327,
+      328,
+      329
+    ],
+    "matched_pages": [
+      327,
+      328,
+      329
+    ],
+    "retrieved_pages": [
+      {
+        "source_id": 1,
+        "pdf_pages": [
+          327,
+          328,
+          329,
+          330,
+          331,
+          332,
+          333,
+          334,
+          335
+        ],
+        "hit": true
+      },
+      {
+        "source_id": 2,
+        "pdf_pages": [
+          327,
+          328,
+          329,
+          330,
+          331,
+          332,
+          333,
+          334,
+          335
+        ],
+        "hit": true
+      },
+      {
+        "source_id": 3,
+        "pdf_pages": [
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38
+        ],
+        "hit": false
+      },
+      {
+        "source_id": 4,
+        "pdf_pages": [
+          327,
+          328,
+          329,
+          330,
+          331,
+          332,
+          333,
+          334,
+          335
+        ],
+        "hit": true
+      },
+      {
+        "source_id": 5,
+        "pdf_pages": [
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38
+        ],
+        "hit": false
+      },
+      {
+        "source_id": 6,
+        "pdf_pages": [
+          341,
+          342,
+          343,
+          344,
+          345,
+          346,
+          347,
+          348,
+          349,
+          350
+        ],
+        "hit": false
+      },
+      {
+        "source_id": 7,
+        "pdf_pages": [
+          327,
+          328,
+          329,
+          330,
+          331,
+          332,
+          333,
+          334,
+          335
+        ],
+        "hit": true
+      },
+      {
+        "source_id": 8,
+        "pdf_pages": [
+          341,
+          342,
+          343,
+          344,
+          345,
+          346,
+          347,
+          348,
+          349,
+          350
+        ],
+        "hit": false
+      }
+    ],
+    "cited_sources": [
+      {
+        "source_id": 1,
+        "pdf_pages": "327-335 (9 pages)",
+        "go_no": "524-Edn(U)",
+        "go_date": "23-06-2000",
+        "preview": "h case the report of such absence must be sent if possible, on the very day the employee  is forced to absent himself an"
+      }
+    ],
+    "faithfulness": 5,
+    "relevance": 5,
+    "judge_reason": "The answer is directly supported by the context and addresses the question directly."
+  }
+]

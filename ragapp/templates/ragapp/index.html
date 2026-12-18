@@ -1,0 +1,1528 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Education Policy Advisor | Higher Education Department, Government of West Bengal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'ragapp/css/app.css' %}">
+
+    <style>
+        .attach-btn { cursor: pointer; font-size: 1.15rem; padding: 0 10px; display: flex; align-items: center; user-select: none; }
+        .attach-chip { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 6px 4px; padding: 3px 10px;
+                       border-radius: 14px; background: #eef2f8; font-size: 0.82rem; max-width: 100%; }
+        .attach-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 260px; }
+        .attach-chip button { border: 0; background: none; cursor: pointer; padding: 0; line-height: 1; }
+
+        .doc-item .delete-pdf-btn {
+            margin-left: 6px;
+            border: 0; background: none; color: #b42318; font-size: 0.95rem;
+            line-height: 1; padding: 2px 6px; border-radius: 4px;
+            cursor: pointer; opacity: 0.6;
+        }
+        .doc-item .delete-pdf-btn:hover { opacity: 1; background: #fee4e2; }
+
+        /* Upload modal — mode tabs */
+        .upload-mode-tabs .nav-link {
+            color: #12355b;
+            border: 1px solid #cfd8ea;
+            margin-right: 4px;
+            font-size: 0.88rem;
+        }
+        .upload-mode-tabs .nav-link.active {
+            background: #12355b;
+            color: #fff;
+            border-color: #12355b;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="app-shell" id="appShell">
+
+        <!-- ---------- Sidebar: PDF Viewer ---------- -->
+        <div class="sidebar" id="pdfSidebar">
+            <div class="sidebar-resizer" id="sidebarResizer" title="Drag to resize"></div>
+
+            <div class="sidebar-header">
+                <div class="dropdown" style="flex:1;min-width:0;display:flex;">
+                    <button class="header-btn viewer-btn" type="button" data-bs-toggle="dropdown"
+                        aria-expanded="false" id="viewerBtn" title="Choose a PDF to view">
+                        <span style="font-size:0.95rem;">📄</span>
+                        <span class="btn-text" id="preview-title">PDF Preview</span>
+                        <span class="caret">▾</span>
+                    </button>
+                    <div class="dropdown-menu viewer-menu p-2" id="viewerMenu">
+                        {% if pdf_files %}
+                        <div class="small text-muted mb-2" style="font-size:0.78rem;">Choose a PDF to view</div>
+                        <div id="viewer-list">
+                            {% for file in pdf_files %}
+                            <div class="viewer-item {% if file == active_pdf_name %}active{% endif %}" data-name="{{ file }}">
+                                <span class="filename" title="{{ file }}">{{ file }}</span>
+                                {% if file == active_pdf_name %}<span class="check">✓</span>{% endif %}
+                            </div>
+                            {% endfor %}
+                        </div>
+                        {% else %}
+                        <p class="small text-muted mb-0">No PDFs uploaded yet.</p>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="dropdown" style="flex-shrink:0;position:relative;">
+                    <button class="header-btn selector-btn" type="button" data-bs-toggle="dropdown"
+                        aria-expanded="false" id="selectorBtn" title="Select documents for chat">
+                        <span style="font-size:0.9rem;">📋</span>
+                        <span class="d-none d-md-inline">Select</span>
+                        <span class="count-pill" id="docCountPill">{{ selected_pdf_names|length }}</span>
+                        <span class="caret">▾</span>
+                    </button>
+                    <div class="dropdown-menu dropdown-menu-end docs-menu p-2" id="selectorMenu">
+                        {% if pdf_files %}
+                        <form method="post" action="{% url 'select_pdfs' %}" id="select-pdfs-form">
+                            {% csrf_token %}
+                            <div class="small text-muted mb-2" style="font-size:0.78rem;">
+                                Click a document to include/exclude it from chat search.
+                            </div>
+                            <div class="d-flex justify-content-between small mb-2" style="font-size:0.78rem;">
+                                <a href="#" onclick="toggleAllDocs(true); return false;">Select all</a>
+                                <a href="#" onclick="toggleAllDocs(false); return false;">Clear</a>
+                            </div>
+
+                            <div class="docs-list" id="docs-list">
+                                {% for file in pdf_files %}
+                                <div class="doc-item {% if file in selected_pdf_names %}checked{% endif %}" data-name="{{ file }}">
+                                    <input class="form-check-input doc-checkbox" type="checkbox" name="pdfs" value="{{ file }}" {% if file in selected_pdf_names %}checked{% endif %}>
+                                    <span class="doc-name" title="{{ file }}">{{ file }}</span>
+                                    {% if file in deletable_pdf_names %}
+                                    <button type="button" class="delete-pdf-btn"
+                                            data-pdf="{{ file|escapejs }}"
+                                            onclick="deletePdf(this, event)"
+                                            title="Delete this PDF" aria-label="Delete this PDF">🗑</button>
+                                    {% endif %}
+                                </div>
+                                {% endfor %}
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-sm w-100 mt-2">Apply selection</button>
+                        </form>
+                        {% else %}
+                        <p class="small text-muted mb-0">No PDFs uploaded yet.</p>
+                        {% endif %}
+
+                        <!-- ONE upload button -->
+                        <button type="button" class="btn btn-outline-primary btn-sm mt-2 w-100"
+                            data-bs-toggle="modal" data-bs-target="#uploadModal">＋ Add a PDF to the knowledge base</button>
+                    </div>
+                </div>
+
+                <button class="sidebar-close-btn d-lg-none" type="button" onclick="toggleSidebar(false)"
+                    title="Close viewer" aria-label="Close PDF viewer">✕</button>
+
+                <button id="clear-highlight-btn" class="clear-hl-btn d-none" onclick="clearHighlight()" title="Clear highlight">Clear</button>
+            </div>
+
+            <div class="sidebar-content">
+                <div class="pdf-toolbar">
+                    <span class="small text-muted">Page</span>
+                    <input type="number" id="page-num" min="1" value="1" class="form-control form-control-sm" onchange="goToPage(this.value)">
+                    <span class="small">/ <span id="page-count">-</span></span>
+                    <span class="ms-1 text-muted">|</span>
+                    <button class="btn btn-sm btn-outline-secondary" onclick="zoomOut()">−</button>
+                    <button class="btn btn-sm btn-outline-secondary" onclick="zoomIn()">+</button>
+
+                    <div class="pdf-search">
+                        <input type="search" id="pdf-search-input" placeholder="Search…" autocomplete="off">
+                        <span id="search-count" class="search-count"></span>
+                        <button type="button" class="search-nav" id="search-prev" title="Previous (Shift+Enter)">▲</button>
+                        <button type="button" class="search-nav" id="search-next" title="Next (Enter)">▼</button>
+                    </div>
+                </div>
+
+                <div class="pdf-canvas-wrap" id="pdf-wrap">
+                    <div id="pdf-pages"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ---------- Main Area ---------- -->
+        <div class="main-area" id="mainArea">
+
+            <header class="app-header">
+                <button class="menu-toggle-btn" id="menuToggleBtn" onclick="toggleSidebar()" title="Open/close PDF viewer">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="3" y1="6" x2="21" y2="6"/>
+                        <line x1="3" y1="12" x2="21" y2="12"/>
+                        <line x1="3" y1="18" x2="21" y2="18"/>
+                    </svg>
+                </button>
+
+                <div class="app-header-left">
+                    <img src="{% static 'ragapp/img/wb_emblem.png' %}" alt="Government of West Bengal emblem"
+                        class="gov-logo"
+                        onerror="this.style.display='none'; document.getElementById('header-logo-fallback').classList.remove('d-none');">
+                    <div id="header-logo-fallback" class="logo-fallback d-none">WB</div>
+                    <div>
+                        <div class="gov-title-bn">পশ্চিমবঙ্গ সরকার &middot; উচ্চশিক্ষা দপ্তর</div>
+                        <div class="gov-title-en">Government of West Bengal &middot; Higher Education Department</div>
+                        <div class="app-title">Education Policy Advisor</div>
+                    </div>
+                </div>
+            </header>
+
+            {% if messages %}
+            <div class="px-3 pt-2">
+                {% for message in messages %}
+                <div class="alert {% if message.tags %}alert-{{ message.tags }}{% else %}alert-info{% endif %}" role="alert">{{ message }}</div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            {% if not pdf_files %}
+            <div class="empty-state">
+                <div style="font-size:2.6rem;margin-bottom:14px;">📚</div>
+                <h4 class="mb-2" style="color:var(--navy);">Your knowledge base is empty</h4>
+                <p class="text-muted mb-4" style="max-width:400px;">Add your first government order to get started.</p>
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#uploadModal">＋ Add documents</button>
+            </div>
+
+            {% else %}
+            <div class="chat-panel" id="chatPanel">
+                <div class="chat-messages" id="chat-messages">
+
+                    {% if not answer_variants %}
+                    <div class="welcome-screen" id="welcome-screen">
+                        <div class="welcome-logo">
+                            <img src="{% static 'ragapp/img/wb_emblem.png' %}" alt="WB Emblem"
+                                onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'fallback-text\'>WB</span>';">
+                        </div>
+                        <div class="welcome-title">Education Policy Advisor</div>
+                        <div class="welcome-subtitle">
+                            Ask questions about government orders and get answers with citations
+                            from the selected documents. Click a source to open it in the viewer.
+                        </div>
+                        <div class="welcome-chips" id="welcome-chips"></div>
+                    </div>
+                    {% else %}
+
+                    <div class="msg msg-user">
+                        <div class="bubble-user" style="white-space: pre-line;">{% if attachment_name %}📎 {{ attachment_name }}
+{% endif %}{{ query }}</div>
+                    </div>
+
+                    <div class="msg msg-bot" id="answer-card">
+                        <div class="msg-avatar">🎓</div>
+                        <div class="bubble-bot">
+
+                            <div class="bubble-toolbar">
+                                <div class="btn-group btn-group-sm" role="group">
+                                    <button type="button" class="btn btn-outline-primary active" id="lang-en-btn" onclick="setLanguage('en')">English</button>
+                                    <button type="button" class="btn btn-outline-primary" id="lang-bn-btn" onclick="setLanguage('bn')">বাংলা</button>
+                                </div>
+                                <div class="btn-group btn-group-sm" role="group">
+                                    <button type="button" class="btn btn-outline-secondary active" id="detail-full-btn" onclick="setDetail('full')">Expand</button>
+                                    <button type="button" class="btn btn-outline-secondary" id="detail-compact-btn" onclick="setDetail('compact')">Compact</button>
+                                </div>
+                                <button type="button" class="btn btn-sm btn-outline-dark ms-auto" id="copy-btn" onclick="copyAnswer()">Copy</button>
+                            </div>
+
+                            <div class="answer-content" data-lang="en" data-detail="full">{{ answer_variants.en_full }}</div>
+                            <div class="answer-content d-none" data-lang="bn" data-detail="full" id="full-bn"></div>
+                            <div class="answer-content d-none" data-lang="en" data-detail="compact" id="compact-en"></div>
+                            <div class="answer-content d-none" data-lang="bn" data-detail="compact" id="compact-bn"></div>
+
+                            <div id="bn-loading" class="d-none small text-muted mt-1">
+                                <span class="spinner-border spinner-border-sm me-1"></span>Translating to Bengali…
+                            </div>
+                            <div id="compact-loading" class="d-none small text-muted mt-1">
+                                <span class="spinner-border spinner-border-sm me-1"></span>Generating compact version…
+                            </div>
+
+                            {% if unverified_sources %}
+                            <div class="alert alert-warning mt-3 mb-0 py-2 small">
+                                ⚠️ Citation(s) {{ unverified_sources|join:", " }} could not be verified against the source text.
+                            </div>
+                            {% endif %}
+
+                            {% if citation_data %}
+                            {{ citation_data|json_script:"citation-data-json" }}
+                            <div class="sources-box">
+                                <button type="button" class="sources-toggle" data-bs-toggle="collapse"
+                                    data-bs-target="#sources-collapse" aria-expanded="false">
+                                    📄 Sources ({{ citation_data|length }}) <span class="text-muted fw-normal">— click to open in viewer</span>
+                                </button>
+                                <div class="collapse mt-2" id="sources-collapse">
+                                    {% for c in citation_data %}
+                                    <div class="citation-card" data-citation="{{ c.id }}">
+                                        <div class="fw-semibold">
+                                            Source [{{ c.id }}]
+                                            {% if c.go_no %}— G.O. No. {{ c.go_no }}{% endif %}
+                                            {% if c.go_date %}<span class="fw-normal">dated {{ c.go_date }}</span>{% endif %}
+                                        </div>
+                                        <div class="meta">
+                                            {% if c.pdf_url %}Page {{ c.page_label|default:c.page }}{% else %}{{ c.page_label }}{% endif %}{% if c.pdf_name %} · {{ c.pdf_name }}{% endif %}
+                                        </div>
+                                        {% if c.approx and c.pdf_url %}
+                                        <div class="small text-muted fst-italic">Exact passage not located. Showing the start of the retrieved source.</div>
+                                        {% endif %}
+                                        <div class="snippet">{{ c.snippet }}…</div>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            {% endif %}
+
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <div class="msg msg-bot d-none" id="loading-panel">
+                        <div class="msg-avatar">🎓</div>
+                        <div class="bubble-bot">
+                            <span class="typing-dots"><span></span><span></span><span></span></span>
+                            <span class="small text-muted ms-1" id="loading-text">Searching selected documents…</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-footer">
+                    <button type="button" class="suggest-toggle" data-bs-toggle="collapse"
+                        data-bs-target="#suggestions-collapse" aria-expanded="false">
+                        💡 Suggested questions <span class="chev">▾</span>
+                    </button>
+                    <div class="collapse" id="suggestions-collapse">
+                        <div class="suggest-list" id="suggestion-chips"></div>
+                    </div>
+
+                    <form method="post" action="{% url 'query' %}" id="ask-form" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <div id="attach-chip" class="attach-chip d-none">
+                            <span id="attach-name"></span>
+                            <button type="button" id="attach-clear" title="Remove file">✕</button>
+                        </div>
+                        <div class="chat-input-wrap">
+                            <label for="attachment" class="attach-btn" title="Attach a PDF or image for this question">📎</label>
+                            <input type="file" name="attachment" id="attachment" class="d-none"
+                                   accept=".pdf,.png,.jpg,.jpeg,.webp">
+                            <input type="text" name="query" id="query" list="question-suggestions"
+                                autocomplete="off" placeholder="Ask about a government order…" required>
+                            <button type="submit" class="chat-send" id="ask-btn">Send</button>
+                            <button type="button" class="chat-stop d-none" id="stop-btn" title="Stop generating">■ Stop</button>
+                        </div>
+                        <datalist id="question-suggestions"></datalist>
+                    </form>
+
+                    <div class="disclaimer">
+                        Answers are AI-generated from the selected government orders. Always verify against the cited source document before acting on them.
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+        </div>
+    </div>
+
+    <!-- Hidden form used by JS to submit a delete request -->
+    <form method="post" id="hidden-delete-form" style="display:none;" action="">
+        {% csrf_token %}
+    </form>
+
+    <!-- ===================== Unified Upload Modal ===================== -->
+    <div class="modal fade" id="uploadModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <form class="modal-content" method="post" id="upload-form"
+                  action="{% url 'upload_pdf_simple' %}" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="modal-header">
+                    <h5 class="modal-title">Add a PDF to the knowledge base</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+
+                    <!-- Mode tabs -->
+                    <ul class="nav nav-pills upload-mode-tabs mb-3" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" type="button" id="tab-quick"
+                                    data-mode="quick" onclick="setUploadMode('quick')">
+                                Quick add
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" type="button" id="tab-compendium"
+                                    data-mode="compendium" onclick="setUploadMode('compendium')">
+                                Compendium (with page numbers)
+                            </button>
+                        </li>
+                    </ul>
+
+                    <p id="mode-help-quick" class="small text-muted mb-3">
+                        Upload any PDF. It will be chunked and made searchable —
+                        no index table or page numbers needed.
+                    </p>
+                    <p id="mode-help-compendium" class="small text-muted mb-3 d-none">
+                        For compendium PDFs that have an index table at the front.
+                        Fill in the page numbers described below.
+                    </p>
+
+                    <div class="mb-3">
+                        <label class="form-label">PDF file</label>
+                        <input class="form-control" type="file" name="pdf_file" accept=".pdf" required>
+                    </div>
+
+                    <!-- Only shown for compendium mode -->
+                    <div id="compendium-fields" class="d-none">
+                        <div class="row">
+                            <div class="col-4">
+                                <label class="form-label small">Table start page</label>
+                                <input class="form-control" type="number" name="table_start_page" min="0">
+                            </div>
+                            <div class="col-4">
+                                <label class="form-label small">Table end page</label>
+                                <input class="form-control" type="number" name="table_end_page" min="0">
+                            </div>
+                            <div class="col-4">
+                                <label class="form-label small">Content start offset</label>
+                                <input class="form-control" type="number" name="starting_page" min="0">
+                            </div>
+                        </div>
+                        <div class="small text-muted mt-2">
+                            0-indexed. These are the PDF pages where the compendium's own
+                            index table (Subject / Order No. / Date / Page No.) lives, and
+                            where the book's internal page 1 actually begins.
+                        </div>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="upload-btn">Upload &amp; Process</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- ===================== General UI ===================== -->
+    <script>
+        // ---------- Upload modal mode toggle ----------
+        function setUploadMode(mode) {
+            const form = document.getElementById('upload-form');
+            const tabQuick = document.getElementById('tab-quick');
+            const tabComp = document.getElementById('tab-compendium');
+            const helpQuick = document.getElementById('mode-help-quick');
+            const helpComp = document.getElementById('mode-help-compendium');
+            const fields = document.getElementById('compendium-fields');
+            const inputs = fields.querySelectorAll('input[type="number"]');
+
+            if (mode === 'compendium') {
+                form.action = "{% url 'upload_pdf' %}";
+                tabQuick.classList.remove('active');
+                tabComp.classList.add('active');
+                helpQuick.classList.add('d-none');
+                helpComp.classList.remove('d-none');
+                fields.classList.remove('d-none');
+                inputs.forEach(i => { i.required = true; });
+            } else {
+                form.action = "{% url 'upload_pdf_simple' %}";
+                tabComp.classList.remove('active');
+                tabQuick.classList.add('active');
+                helpComp.classList.add('d-none');
+                helpQuick.classList.remove('d-none');
+                fields.classList.add('d-none');
+                inputs.forEach(i => { i.required = false; i.value = ''; });
+            }
+        }
+
+        // Reset to Quick mode whenever the modal opens.
+        document.getElementById('uploadModal').addEventListener('show.bs.modal', () => {
+            setUploadMode('quick');
+            const fileInput = document.querySelector('#upload-form input[type="file"]');
+            if (fileInput) fileInput.value = '';
+        });
+
+        // ---------- Delete PDF (inline onclick) ----------
+        function deletePdf(btn, ev) {
+            if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+
+            const name = btn.getAttribute('data-pdf');
+            if (!name) { console.warn('[delete] no data-pdf on button'); return; }
+            if (!confirm("Delete '" + name + "'? This removes the file and its index.")) return;
+
+            const form = document.getElementById('hidden-delete-form');
+            if (!form) { console.error('[delete] hidden form missing'); return; }
+
+            form.setAttribute('action', "/delete/" + encodeURIComponent(name) + "/");
+            console.log('[delete] POST ->', form.getAttribute('action'));
+            form.submit();
+        }
+
+        const SUGGESTED_QUESTIONS = [
+            "What are the casual leave rules for university and college teachers?",
+            "What are the recruitment rules for Assistant Professors in Engineering and Technology faculties?",
+            "What facilities and relaxations are provided to persons with disabilities in higher educational institutions?",
+            "Who is authorised to issue domicile certificates and proforma of certificate",
+            "What is the procedure for online admission at the undergraduate level?",
+            "What is the revised pay scale for Readers and Professors in West Bengal universities?",
+            "What guidelines apply for obtaining financial grants for construction of buildings?"
+        ];
+
+        // ---------- Sidebar toggle ----------
+        function toggleSidebar(force) {
+            const sidebar = document.getElementById('pdfSidebar');
+            const btn = document.getElementById('menuToggleBtn');
+            const isOpen = sidebar.classList.contains('open');
+            const shouldOpen = (typeof force === 'boolean') ? force : !isOpen;
+
+            if (shouldOpen) {
+                applySavedSidebarWidth();
+                sidebar.classList.add('open');
+            } else {
+                sidebar.classList.remove('open');
+                sidebar.style.width = '';
+                sidebar.style.minWidth = '';
+            }
+            btn.classList.toggle('active', shouldOpen);
+
+            if (!isMobile()) {
+                setTimeout(() => {
+                    if (window.onSidebarResize) window.onSidebarResize(shouldOpen);
+                }, 300);
+            }
+        }
+
+        function isMobile() {
+            return window.innerWidth <= 992;
+        }
+
+        // ---------- Resizable sidebar ----------
+        const SIDEBAR_MIN = 360;
+        const SIDEBAR_DEFAULT = 620;
+
+        function sidebarMax() {
+            return Math.max(SIDEBAR_MIN, window.innerWidth - 340);
+        }
+
+        function applySavedSidebarWidth() {
+            if (isMobile()) return;
+            let w = parseInt(localStorage.getItem('pdfSidebarWidth') || '0', 10);
+            if (!w || isNaN(w)) w = SIDEBAR_DEFAULT;
+            w = Math.min(Math.max(w, SIDEBAR_MIN), sidebarMax());
+            setSidebarWidth(w, false);
+        }
+
+        function setSidebarWidth(w, save) {
+            const sidebar = document.getElementById('pdfSidebar');
+            if (!sidebar) return;
+            if (!sidebar.classList.contains('open')) return;
+            sidebar.style.width = w + 'px';
+            sidebar.style.minWidth = w + 'px';
+            if (save !== false) {
+                try { localStorage.setItem('pdfSidebarWidth', String(Math.round(w))); } catch (e) {}
+            }
+        }
+
+        (function initSidebarResize() {
+            const resizer = document.getElementById('sidebarResizer');
+            const sidebar = document.getElementById('pdfSidebar');
+            if (!resizer || !sidebar) return;
+
+            let dragging = false, startX = 0, startW = 0;
+
+            function onDown(e) {
+                if (isMobile()) return;
+                dragging = true;
+                startX = (e.touches ? e.touches[0].clientX : e.clientX);
+                startW = sidebar.getBoundingClientRect().width;
+                sidebar.classList.add('resizing');
+                document.body.style.cursor = 'col-resize';
+                document.body.style.userSelect = 'none';
+                e.preventDefault();
+            }
+            function onMove(e) {
+                if (!dragging) return;
+                const x = (e.touches ? e.touches[0].clientX : e.clientX);
+                let w = startW + (x - startX);
+                w = Math.min(Math.max(w, SIDEBAR_MIN), sidebarMax());
+                sidebar.style.width = w + 'px';
+                sidebar.style.minWidth = w + 'px';
+            }
+            function onUp() {
+                if (!dragging) return;
+                dragging = false;
+                sidebar.classList.remove('resizing');
+                document.body.style.cursor = '';
+                document.body.style.userSelect = '';
+                try { localStorage.setItem('pdfSidebarWidth', String(Math.round(sidebar.getBoundingClientRect().width))); } catch (e) {}
+                if (window.onSidebarResize) window.onSidebarResize(true);
+            }
+
+            resizer.addEventListener('mousedown', onDown);
+            resizer.addEventListener('touchstart', onDown, { passive: false });
+            document.addEventListener('mousemove', onMove);
+            document.addEventListener('touchmove', onMove, { passive: false });
+            document.addEventListener('mouseup', onUp);
+            document.addEventListener('touchend', onUp);
+            document.addEventListener('touchcancel', onUp);
+        })();
+
+        window.addEventListener('resize', () => {
+            const sidebar = document.getElementById('pdfSidebar');
+            if (!sidebar || !sidebar.classList.contains('open')) return;
+            const w = sidebar.getBoundingClientRect().width;
+            const capped = Math.min(Math.max(w, SIDEBAR_MIN), sidebarMax());
+            if (capped !== w) {
+                sidebar.style.width = capped + 'px';
+                sidebar.style.minWidth = capped + 'px';
+                try { localStorage.setItem('pdfSidebarWidth', String(Math.round(capped))); } catch (e) {}
+                if (window.onSidebarResize) window.onSidebarResize(true);
+            }
+        });
+
+        (function autoOpenSidebar() {
+            if (!isMobile() && "{{ pdf_url|default:'' }}") {
+                toggleSidebar(true);
+            }
+        })();
+
+        // ---------- Suggestion chips ----------
+        (function initSuggestions() {
+            const chips = document.getElementById('suggestion-chips');
+            const welcomeChips = document.getElementById('welcome-chips');
+            const datalist = document.getElementById('question-suggestions');
+
+            SUGGESTED_QUESTIONS.forEach(q => {
+                if (chips) {
+                    const chip = document.createElement('span');
+                    chip.className = 'chip';
+                    chip.textContent = q;
+                    chip.addEventListener('click', () => {
+                        const input = document.getElementById('query');
+                        input.value = q;
+                        document.getElementById('ask-form').requestSubmit();
+                    });
+                    chips.appendChild(chip);
+                }
+                if (welcomeChips) {
+                    const chip = document.createElement('span');
+                    chip.className = 'chip';
+                    chip.textContent = q;
+                    chip.addEventListener('click', () => {
+                        const input = document.getElementById('query');
+                        input.value = q;
+                        document.getElementById('ask-form').requestSubmit();
+                    });
+                    welcomeChips.appendChild(chip);
+                }
+                if (datalist) {
+                    const opt = document.createElement('option');
+                    opt.value = q;
+                    datalist.appendChild(opt);
+                }
+            });
+        })();
+
+        function toggleAllDocs(state) {
+            document.querySelectorAll('.doc-item').forEach(item => {
+                const cb = item.querySelector('.doc-checkbox');
+                if (!cb) return;
+                cb.checked = state;
+                item.classList.toggle('checked', state);
+            });
+        }
+
+        // ---------- Row click toggles the checkbox; delete button does not ----------
+        (function initDocRowToggle() {
+            const list = document.getElementById('docs-list');
+            if (!list) return;
+
+            list.addEventListener('click', e => {
+                if (e.target.closest('.delete-pdf-btn')) return;
+                e.stopPropagation();
+
+                const row = e.target.closest('.doc-item');
+                if (!row) return;
+                const cb = row.querySelector('.doc-checkbox');
+                if (!cb) return;
+
+                if (e.target === cb) {
+                    row.classList.toggle('checked', cb.checked);
+                    return;
+                }
+
+                cb.checked = !cb.checked;
+                row.classList.toggle('checked', cb.checked);
+            });
+        })();
+
+        // ---------- Bootstrap dropdowns ----------
+        (function initDropdowns() {
+            const selectorBtn = document.getElementById('selectorBtn');
+            const viewerBtn = document.getElementById('viewerBtn');
+            const selectorMenu = document.getElementById('selectorMenu');
+            const viewerMenu = document.getElementById('viewerMenu');
+
+            if (selectorBtn) {
+                new bootstrap.Dropdown(selectorBtn, { autoClose: 'outside' });
+            }
+            if (viewerBtn) {
+                new bootstrap.Dropdown(viewerBtn, { autoClose: true });
+            }
+
+            if (selectorMenu) {
+                selectorMenu.addEventListener('click', e => {
+                    const isSubmit = e.target.closest('button[type="submit"]');
+                    const isUploadBtn = e.target.closest('[data-bs-target="#uploadModal"]');
+                    const isDeleteBtn = e.target.closest('.delete-pdf-btn');
+                    if (isSubmit || isUploadBtn || isDeleteBtn) return;
+                    e.stopPropagation();
+                });
+            }
+
+            if (viewerMenu) {
+                viewerMenu.addEventListener('click', e => {
+                    e.stopPropagation();
+                });
+            }
+        })();
+
+        // ---------- Attachment picker ----------
+        let lastAttachment = null;
+
+        function clearAttachment() {
+            const file = document.getElementById('attachment');
+            const chip = document.getElementById('attach-chip');
+            if (file) file.value = '';
+            if (chip) chip.classList.add('d-none');
+        }
+
+        (function initAttach() {
+            const file = document.getElementById('attachment');
+            const chip = document.getElementById('attach-chip');
+            const nameEl = document.getElementById('attach-name');
+            const clear = document.getElementById('attach-clear');
+            if (!file) return;
+            file.addEventListener('change', () => {
+                if (file.files.length) {
+                    nameEl.textContent = file.files[0].name;
+                    chip.classList.remove('d-none');
+                } else {
+                    chip.classList.add('d-none');
+                }
+            });
+            clear.addEventListener('click', clearAttachment);
+        })();
+
+        // ---------- Ask form UI ----------
+        (function initAskUI() {
+            const form = document.getElementById('ask-form');
+            if (!form) return;
+
+            const input = document.getElementById('query');
+            const welcome = document.getElementById('welcome-screen');
+            let loadingTimer = null;
+            let lastQuery = '';
+
+            const loadingMessages = [
+                "Searching selected documents…",
+                "Ranking the most relevant passages…",
+                "Generating a grounded answer…"
+            ];
+
+            function resetChatUI() {
+                if (loadingTimer) { clearInterval(loadingTimer); loadingTimer = null; }
+                const btn = document.getElementById('ask-btn');
+                if (btn) { btn.disabled = false; btn.textContent = 'Send'; btn.classList.remove('d-none'); }
+                const stopBtn = document.getElementById('stop-btn');
+                if (stopBtn) stopBtn.classList.add('d-none');
+                const panel = document.getElementById('loading-panel');
+                if (panel) panel.classList.add('d-none');
+                const text = document.getElementById('loading-text');
+                if (text) text.textContent = loadingMessages[0];
+                document.querySelectorAll('.msg-user[data-temp="1"]').forEach(el => el.remove());
+            }
+
+            form.addEventListener('submit', () => {
+                const btn = document.getElementById('ask-btn');
+                const stopBtn = document.getElementById('stop-btn');
+                btn.disabled = true;
+                btn.classList.add('d-none');
+                stopBtn.classList.remove('d-none');
+
+                if (welcome) welcome.style.display = 'none';
+
+                const msgs = document.getElementById('chat-messages');
+                const panel = document.getElementById('loading-panel');
+                const text = document.getElementById('loading-text');
+
+                const userMsg = document.createElement('div');
+                userMsg.className = 'msg msg-user';
+                userMsg.dataset.temp = '1';
+                const bubble = document.createElement('div');
+                bubble.className = 'bubble-user';
+
+                const attached = document.getElementById('attachment');
+                const attachedName = (attached && attached.files.length) ? attached.files[0].name : '';
+                lastAttachment = (attached && attached.files.length) ? attached.files[0] : null;
+                bubble.textContent = (attachedName ? '📎 ' + attachedName + '\n' : '') + input.value;
+                bubble.style.whiteSpace = 'pre-line';
+
+                userMsg.appendChild(bubble);
+                msgs.insertBefore(userMsg, panel);
+
+                panel.classList.remove('d-none');
+                msgs.scrollTo({ top: msgs.scrollHeight, behavior: 'smooth' });
+
+                const sg = document.getElementById('suggestions-collapse');
+                if (sg && sg.classList.contains('show')) {
+                    bootstrap.Collapse.getOrCreateInstance(sg).hide();
+                }
+
+                let i = 0;
+                if (loadingTimer) clearInterval(loadingTimer);
+                loadingTimer = setInterval(() => {
+                    i = Math.min(i + 1, loadingMessages.length - 1);
+                    text.textContent = loadingMessages[i];
+                }, 6000);
+
+                lastQuery = input.value;
+                setTimeout(() => { input.value = ''; clearAttachment(); }, 0);
+            });
+
+            document.getElementById('stop-btn').addEventListener('click', () => {
+                window.stop();
+                resetChatUI();
+                input.value = lastQuery;
+                if (lastAttachment) {
+                    const dt = new DataTransfer();
+                    dt.items.add(lastAttachment);
+                    const f = document.getElementById('attachment');
+                    f.files = dt.files;
+                    document.getElementById('attach-name').textContent = lastAttachment.name;
+                    document.getElementById('attach-chip').classList.remove('d-none');
+                }
+                input.focus();
+            });
+
+            window.addEventListener('pageshow', (e) => {
+                const nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || null;
+                const fromHistory = e.persisted || (nav && nav.type === 'back_forward');
+                if (fromHistory) {
+                    resetChatUI();
+                    input.value = '';
+                    clearAttachment();
+                }
+            });
+
+            const msgs = document.getElementById('chat-messages');
+            const answerCard = document.getElementById('answer-card');
+            if (msgs && answerCard) {
+                msgs.scrollTo({ top: Math.max(answerCard.offsetTop - 70, 0), behavior: 'smooth' });
+            }
+        })();
+    </script>
+
+    <!-- ===================== PDF viewer ===================== -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    {% if vectorstore_ready and pdf_files %}
+    <script>
+        pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+        let currentPdfUrl = "{{ pdf_url|default:'' }}";
+        const JUMP_PAGE = Number("{{ jump_page|default:'' }}") || null;
+        const PDF_DIR = "{{ media_url }}";
+
+        let pdfDoc = null;
+        let currentPage = 1;
+        let currentScale = 1.0;
+        let baseSize = { width: 612, height: 792 };
+        let highlight = null;
+        let loadToken = 0;
+
+        const wrap = document.getElementById('pdf-wrap');
+        const pagesEl = document.getElementById('pdf-pages');
+        let pageEls = [];
+        let observer = null;
+        let renderToken = 0;
+        let rendered = new Set();
+        let chains = {};
+
+        function sameUrl(a, b) {
+            const dec = s => { try { return decodeURIComponent(s || ''); } catch (e) { return s || ''; } };
+            return dec(a) === dec(b);
+        }
+
+        function normRect(r) {
+            if (Math.max(r.x1, r.y1) > 1.01) {
+                return { x0: r.x0 / baseSize.width, x1: r.x1 / baseSize.width, y0: r.y0 / baseSize.height, y1: r.y1 / baseSize.height };
+            }
+            return r;
+        }
+
+        function makeBox(r, cls, idx) {
+            const d = document.createElement('div');
+            d.className = cls;
+            d.style.left = (r.x0 * 100) + '%';
+            d.style.top = (r.y0 * 100) + '%';
+            d.style.width = ((r.x1 - r.x0) * 100) + '%';
+            d.style.height = ((r.y1 - r.y0) * 100) + '%';
+            if (idx !== undefined) d.dataset.m = idx;
+            return d;
+        }
+
+        function loadPdf(url, startPage, rects) {
+            const myLoad = ++loadToken;
+            currentPdfUrl = url;
+            pdfjsLib.getDocument(url).promise.then(pdf => {
+                if (myLoad !== loadToken) return;
+                pdfDoc = pdf;
+                resetSearch(true);
+                document.getElementById('page-count').innerText = pdf.numPages;
+                return pdf.getPage(1).then(first => {
+                    if (myLoad !== loadToken) return;
+                    const vp = first.getViewport({ scale: 1 });
+                    baseSize = { width: vp.width, height: vp.height };
+                    fitToWidth();
+
+                    const target = (startPage >= 1 && startPage <= pdf.numPages) ? startPage : 1;
+                    highlight = (rects && rects.length) ? { items: rects } : null;
+                    currentPage = target;
+
+                    buildPages();
+                    if (highlight) startJump(target, '.hl-box');
+                    else scrollToPage(target, false);
+                });
+            }).catch(err => {
+                console.error("Failed to load PDF:", url, err);
+                document.getElementById('preview-title').innerText = "Could not load this PDF";
+            });
+        }
+
+        function fitToWidth() {
+            const isNarrow = window.innerWidth <= 992;
+            let available;
+
+            if (isNarrow) {
+                available = window.innerWidth - 32;
+            } else {
+                available = wrap.clientWidth - 16;
+            }
+
+            if (available <= 0) return;
+
+            let scale = available / baseSize.width;
+            currentScale = Math.max(0.3, Math.min(scale, 3));
+        }
+
+        function buildPages() {
+            if (!pdfDoc) return;
+            renderToken++;
+            rendered = new Set();
+            chains = {};
+            if (observer) observer.disconnect();
+            pagesEl.innerHTML = '';
+            pageEls = [];
+
+            const w = Math.round(baseSize.width * currentScale);
+            const h = Math.round(baseSize.height * currentScale);
+
+            for (let n = 1; n <= pdfDoc.numPages; n++) {
+                const div = document.createElement('div');
+                div.className = 'pdf-page';
+                div.dataset.page = n;
+                div.style.width = w + 'px';
+                div.style.height = h + 'px';
+
+                div.appendChild(document.createElement('canvas'));
+
+                const hl = document.createElement('div');
+                hl.className = 'hl-layer';
+                div.appendChild(hl);
+
+                const sl = document.createElement('div');
+                sl.className = 'search-layer';
+                div.appendChild(sl);
+
+                const tl = document.createElement('div');
+                tl.className = 'textLayer';
+                div.appendChild(tl);
+
+                pagesEl.appendChild(div);
+                pageEls.push(div);
+            }
+
+            observer = new IntersectionObserver(entries => {
+                entries.forEach(e => {
+                    if (e.isIntersecting) renderPage(Number(e.target.dataset.page));
+                });
+            }, { root: wrap, rootMargin: '700px 0px' });
+            pageEls.forEach(el => observer.observe(el));
+
+            applyHighlight();
+            drawSearchLayers();
+        }
+
+        function renderPage(n, force) {
+            if (!pdfDoc) return;
+            if (!force && rendered.has(n)) return;
+            rendered.add(n);
+            const token = renderToken;
+            chains[n] = (chains[n] || Promise.resolve()).then(() => doRender(n, token));
+        }
+
+        async function doRender(n, token) {
+            if (token !== renderToken) return;
+            const page = await pdfDoc.getPage(n);
+            if (token !== renderToken) return;
+
+            const viewport = page.getViewport({ scale: currentScale });
+            const el = pageEls[n - 1];
+            const cv = el.querySelector('canvas');
+            cv.width = viewport.width;
+            cv.height = viewport.height;
+            el.style.width = Math.round(viewport.width) + 'px';
+            el.style.height = Math.round(viewport.height) + 'px';
+
+            if (jump) alignJump();
+
+            await page.render({ canvasContext: cv.getContext('2d'), viewport: viewport }).promise;
+            if (token !== renderToken) return;
+
+            const tl = el.querySelector('.textLayer');
+            if (tl) {
+                tl.innerHTML = '';
+                tl.style.width = Math.round(viewport.width) + 'px';
+                tl.style.height = Math.round(viewport.height) + 'px';
+                tl.style.setProperty('--scale-factor', viewport.scale);
+                try {
+                    const textContent = await page.getTextContent();
+                    if (token !== renderToken) return;
+                    await pdfjsLib.renderTextLayer({
+                        textContentSource: textContent,
+                        container: tl,
+                        viewport: viewport,
+                        textDivs: []
+                    }).promise;
+                } catch (err) {
+                    console.error('Text layer failed for page', n, err);
+                }
+            }
+        }
+
+        function applyHighlight() {
+            document.querySelectorAll('.hl-layer').forEach(L => { L.innerHTML = ''; });
+            if (!highlight) return;
+            highlight.items.forEach(it => {
+                const el = pageEls[it.page - 1];
+                if (!el) return;
+                const layer = el.querySelector('.hl-layer');
+                it.rects.forEach(r => layer.appendChild(makeBox(normRect(r), 'hl-box')));
+            });
+        }
+
+        function clearHighlight() {
+            highlight = null;
+            applyHighlight();
+            document.getElementById('preview-title').innerText = "PDF Preview";
+            document.getElementById('clear-highlight-btn').classList.add('d-none');
+        }
+
+        let jump = null;
+        let jumpTimer = null;
+
+        function startJump(page, selector) {
+            jump = { page: page, selector: selector };
+            clearTimeout(jumpTimer);
+            jumpTimer = setTimeout(() => { jump = null; }, 1800);
+            renderPage(page);
+            alignJump();
+        }
+
+        function alignJump() {
+            if (!jump) return;
+            const el = pageEls[jump.page - 1];
+            if (!el) return;
+            let top = el.offsetTop - 8;
+            const box = el.querySelector(jump.selector);
+            if (box) top = el.offsetTop + box.offsetTop - wrap.clientHeight / 3;
+            wrap.scrollTo({ top: Math.max(top, 0), behavior: 'auto' });
+            setCurrent(jump.page);
+        }
+
+        ['wheel', 'touchstart', 'mousedown'].forEach(evt => {
+            wrap.addEventListener(evt, () => { jump = null; }, { passive: true });
+        });
+
+        function setCurrent(n) {
+            currentPage = n;
+            const input = document.getElementById('page-num');
+            if (document.activeElement !== input) input.value = n;
+        }
+
+        function scrollToPage(n, smooth) {
+            const el = pageEls[n - 1];
+            if (!el) return;
+            wrap.scrollTo({ top: Math.max(el.offsetTop - 8, 0), behavior: smooth === false ? 'auto' : 'smooth' });
+            setCurrent(n);
+        }
+
+        function goToPage(num) {
+            num = parseInt(num);
+            if (pdfDoc && num >= 1 && num <= pdfDoc.numPages) scrollToPage(num);
+        }
+
+        let ticking = false;
+        wrap.addEventListener('scroll', () => {
+            if (ticking) return;
+            ticking = true;
+            requestAnimationFrame(() => {
+                ticking = false;
+                const mid = wrap.scrollTop + wrap.clientHeight / 3;
+                let cur = 1;
+                for (let i = 0; i < pageEls.length; i++) {
+                    if (pageEls[i].offsetTop <= mid) cur = i + 1; else break;
+                }
+                if (cur !== currentPage) setCurrent(cur);
+            });
+        });
+
+        function rebuildKeepingPage() {
+            const p = currentPage;
+            buildPages();
+            scrollToPage(p, false);
+        }
+        function zoomIn() { currentScale = Math.min(currentScale + 0.2, 3); rebuildKeepingPage(); }
+        function zoomOut() { currentScale = Math.max(currentScale - 0.2, 0.3); rebuildKeepingPage(); }
+
+        window.onSidebarResize = function () {
+            if (!pdfDoc) return;
+            fitToWidth();
+            rebuildKeepingPage();
+        };
+
+        // ---------- PDF search ----------
+        const searchInput = document.getElementById('pdf-search-input');
+        const searchCountEl = document.getElementById('search-count');
+        const pageIndexCache = new Map();
+        const MAX_MATCHES = 1500;
+        let searchMatches = [];
+        let searchIndex = -1;
+        let searchToken = 0;
+        let searchTimer = null;
+        let searchQuery = '';
+
+        async function getPageIndex(n, doc) {
+            if (pageIndexCache.has(n)) return pageIndexCache.get(n);
+            const page = await doc.getPage(n);
+            const tc = await page.getTextContent();
+            const items = tc.items.filter(it => typeof it.str === 'string');
+
+            let text = '';
+            const owner = [];
+            const offs = [];
+            let lastSpace = true;
+            items.forEach((it, k) => {
+                const s = it.str;
+                for (let i = 0; i < s.length; i++) {
+                    if (/\s/.test(s[i])) {
+                        if (lastSpace) continue;
+                        text += ' '; owner.push(k); offs.push(i); lastSpace = true;
+                    } else {
+                        text += s[i]; owner.push(k); offs.push(i); lastSpace = false;
+                    }
+                }
+                if (it.hasEOL && !lastSpace) {
+                    text += ' '; owner.push(k); offs.push(s.length); lastSpace = true;
+                }
+            });
+
+            let lower = text.toLowerCase();
+            if (lower.length !== text.length) lower = text;
+
+            const entry = { items: items, text: text, lower: lower, owner: owner, offs: offs, vp: page.getViewport({ scale: 1 }) };
+            if (doc === pdfDoc) pageIndexCache.set(n, entry);
+            return entry;
+        }
+
+        function rectsForRange(entry, s, e) {
+            const out = [];
+            const vp = entry.vp;
+            let i = s;
+            while (i < e) {
+                const k = entry.owner[i];
+                let j = i;
+                while (j + 1 < e && entry.owner[j + 1] === k) j++;
+                const it = entry.items[k];
+                const len = it.str.length || 1;
+                const a = entry.offs[i];
+                const b = Math.min(entry.offs[j] + 1, len);
+                if (b > a && it.width) {
+                    const x = it.transform[4] + it.width * (a / len);
+                    const w = it.width * ((b - a) / len);
+                    const y = it.transform[5];
+                    const h = it.height || Math.hypot(it.transform[2], it.transform[3]) || 10;
+                    const r = vp.convertToViewportRectangle([x, y - h * 0.22, x + w, y + h * 0.85]);
+                    out.push({
+                        x0: Math.min(r[0], r[2]) / vp.width,
+                        x1: Math.max(r[0], r[2]) / vp.width,
+                        y0: Math.min(r[1], r[3]) / vp.height,
+                        y1: Math.max(r[1], r[3]) / vp.height
+                    });
+                }
+                i = j + 1;
+            }
+            return out;
+        }
+
+        async function runSearch(raw) {
+            const token = ++searchToken;
+            const doc = pdfDoc;
+            const q = (raw || '').replace(/\s+/g, ' ').trim();
+            searchQuery = q;
+            searchMatches = [];
+            searchIndex = -1;
+            drawSearchLayers();
+            if (!q || !doc) { searchCountEl.textContent = ''; return; }
+
+            const needle = q.toLowerCase();
+            const found = [];
+            let totalChars = 0;
+            searchCountEl.textContent = 'Searching…';
+
+            for (let n = 1; n <= doc.numPages; n++) {
+                const entry = await getPageIndex(n, doc);
+                if (token !== searchToken) return;
+                totalChars += entry.text.length;
+
+                let pos = 0;
+                while ((pos = entry.lower.indexOf(needle, pos)) !== -1) {
+                    found.push({ page: n, rects: rectsForRange(entry, pos, pos + needle.length) });
+                    pos += needle.length;
+                    if (found.length >= MAX_MATCHES) break;
+                }
+                if (found.length >= MAX_MATCHES) break;
+                if (n % 15 === 0) searchCountEl.textContent = 'Searching ' + n + '/' + doc.numPages;
+            }
+            if (token !== searchToken) return;
+
+            searchMatches = found;
+            searchIndex = found.length ? 0 : -1;
+            drawSearchLayers();
+
+            if (!found.length) {
+                searchCountEl.textContent = totalChars === 0 ? 'No text (scanned?)' : 'No results';
+                return;
+            }
+            gotoMatch(0);
+        }
+
+        function drawSearchLayers() {
+            document.querySelectorAll('.search-layer').forEach(L => { L.innerHTML = ''; });
+            searchMatches.forEach((m, idx) => {
+                const el = pageEls[m.page - 1];
+                if (!el) return;
+                const layer = el.querySelector('.search-layer');
+                const cls = 'search-box' + (idx === searchIndex ? ' current' : '');
+                m.rects.forEach(r => layer.appendChild(makeBox(r, cls, idx)));
+            });
+        }
+
+        function gotoMatch(i) {
+            if (!searchMatches.length) return;
+            searchIndex = (i + searchMatches.length) % searchMatches.length;
+            document.querySelectorAll('.search-box.current').forEach(b => b.classList.remove('current'));
+            document.querySelectorAll('.search-box[data-m="' + searchIndex + '"]').forEach(b => b.classList.add('current'));
+            searchCountEl.textContent = (searchIndex + 1) + ' / ' + searchMatches.length + (searchMatches.length >= MAX_MATCHES ? '+' : '');
+            startJump(searchMatches[searchIndex].page, '.search-box.current');
+        }
+
+        function resetSearch(clearInput) {
+            searchToken++;
+            clearTimeout(searchTimer);
+            searchMatches = [];
+            searchIndex = -1;
+            searchQuery = '';
+            pageIndexCache.clear();
+            searchCountEl.textContent = '';
+            if (clearInput) searchInput.value = '';
+            drawSearchLayers();
+        }
+
+        searchInput.addEventListener('input', () => {
+            clearTimeout(searchTimer);
+            searchTimer = setTimeout(() => runSearch(searchInput.value), 350);
+        });
+
+        searchInput.addEventListener('keydown', e => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                clearTimeout(searchTimer);
+                const q = searchInput.value.replace(/\s+/g, ' ').trim();
+                if (q !== searchQuery) runSearch(q);
+                else gotoMatch(searchIndex + (e.shiftKey ? -1 : 1));
+            } else if (e.key === 'Escape') {
+                resetSearch(true);
+                searchInput.blur();
+            }
+        });
+
+        document.getElementById('search-next').addEventListener('click', () => gotoMatch(searchIndex + 1));
+        document.getElementById('search-prev').addEventListener('click', () => gotoMatch(searchIndex - 1));
+
+        let sidebarHover = false;
+        const sidebar = document.getElementById('pdfSidebar');
+        sidebar.addEventListener('mouseenter', () => { sidebarHover = true; });
+        sidebar.addEventListener('mouseleave', () => { sidebarHover = false; });
+        document.addEventListener('keydown', e => {
+            if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === 'f') {
+                const visible = sidebar.classList.contains('open');
+                if (visible && (sidebarHover || sidebar.contains(document.activeElement))) {
+                    e.preventDefault();
+                    searchInput.focus();
+                    searchInput.select();
+                }
+            }
+        });
+
+        // ---------- Viewer dropdown: click a PDF to load it ----------
+        (function initViewerMenu() {
+            const viewerMenu = document.getElementById('viewerMenu');
+            if (!viewerMenu) return;
+
+            viewerMenu.addEventListener('click', e => {
+                const item = e.target.closest('.viewer-item');
+                if (!item) return;
+                const name = item.dataset.name;
+                if (!name) return;
+
+                viewerMenu.querySelectorAll('.viewer-item').forEach(it => {
+                    const isActive = it.dataset.name === name;
+                    it.classList.toggle('active', isActive);
+                    const existingCheck = it.querySelector('.check');
+                    if (isActive && !existingCheck) {
+                        const s = document.createElement('span');
+                        s.className = 'check';
+                        s.textContent = '✓';
+                        it.appendChild(s);
+                    } else if (!isActive && existingCheck) {
+                        existingCheck.remove();
+                    }
+                });
+
+                toggleSidebar(true);
+                const url = PDF_DIR + encodeURIComponent(name);
+                loadPdf(url, 1, []);
+                document.getElementById('preview-title').innerText = name;
+                document.getElementById('clear-highlight-btn').classList.add('d-none');
+
+                const dd = bootstrap.Dropdown.getInstance(document.getElementById('viewerBtn'));
+                if (dd) dd.hide();
+            });
+        })();
+
+        // ---------- Language / detail toggle ----------
+        let currentLang = 'en';
+        let currentDetail = 'full';
+        const compactCache = { en: null, bn: null };
+        let bnFullLoaded = false;
+        let bnFullPromise = null;
+
+        function updateAnswerView() {
+            document.querySelectorAll('.answer-content').forEach(div => {
+                const match = div.dataset.lang === currentLang && div.dataset.detail === currentDetail;
+                div.classList.toggle('d-none', !match);
+            });
+        }
+
+        function csrfToken() {
+            return document.querySelector('[name=csrfmiddlewaretoken]').value;
+        }
+
+        function ensureBengaliFull() {
+            if (bnFullLoaded) return Promise.resolve();
+            if (bnFullPromise) return bnFullPromise;
+
+            const loading = document.getElementById('bn-loading');
+            const box = document.getElementById('full-bn');
+            loading.classList.remove('d-none');
+
+            const formData = new FormData();
+            formData.append('csrfmiddlewaretoken', csrfToken());
+
+            bnFullPromise = fetch("{% url 'get_bengali' %}", { method: 'POST', body: formData })
+                .then(res => res.json())
+                .then(data => {
+                    loading.classList.add('d-none');
+                    if (data.error) {
+                        box.textContent = data.error;
+                        bnFullPromise = null;
+                    } else {
+                        box.innerHTML = data.html;
+                        bnFullLoaded = true;
+                    }
+                })
+                .catch(err => {
+                    console.error('Failed to load Bengali answer:', err);
+                    loading.classList.add('d-none');
+                    box.textContent = 'Could not load the Bengali translation. Please try again.';
+                    bnFullPromise = null;
+                });
+            return bnFullPromise;
+        }
+
+        function refreshView() {
+            updateAnswerView();
+            if (currentDetail === 'compact') {
+                loadCompactIfNeeded();
+            } else if (currentLang === 'bn') {
+                ensureBengaliFull();
+            }
+        }
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.getElementById('lang-en-btn').classList.toggle('active', lang === 'en');
+            document.getElementById('lang-bn-btn').classList.toggle('active', lang === 'bn');
+            refreshView();
+        }
+
+        function setDetail(detail) {
+            currentDetail = detail;
+            document.getElementById('detail-full-btn').classList.toggle('active', detail === 'full');
+            document.getElementById('detail-compact-btn').classList.toggle('active', detail === 'compact');
+            refreshView();
+        }
+
+        function loadCompactIfNeeded() {
+            if (compactCache[currentLang]) { updateAnswerView(); return; }
+            updateAnswerView();
+            const lang = currentLang;
+            const loading = document.getElementById('compact-loading');
+            loading.classList.remove('d-none');
+
+            const formData = new FormData();
+            formData.append('lang', lang);
+            formData.append('csrfmiddlewaretoken', csrfToken());
+
+            fetch("{% url 'get_compact' %}", { method: 'POST', body: formData })
+                .then(res => res.json())
+                .then(data => {
+                    loading.classList.add('d-none');
+                    if (data.error) {
+                        document.getElementById('compact-' + lang).textContent = data.error;
+                    } else {
+                        compactCache[lang] = data.html;
+                        document.getElementById('compact-' + lang).innerHTML = data.html;
+                    }
+                    updateAnswerView();
+                })
+                .catch(err => {
+                    console.error('Failed to load compact answer:', err);
+                    loading.classList.add('d-none');
+                });
+        }
+
+        // ---------- Copy answer ----------
+        function stripCitations(t) {
+            return t
+                .replace(/[ \t]*\[\s*(?:\d+|[\u09E6-\u09EF]+)(?:\s*[,;–-]\s*(?:\d+|[\u09E6-\u09EF]+))*\s*\]/g, '')
+                .replace(/[ \t]{2,}/g, ' ')
+                .replace(/[ \t]+([.,;:\u0964])/g, '$1')
+                .replace(/[ \t]+\n/g, '\n')
+                .trim();
+        }
+
+        function copyAnswer() {
+            const active = document.querySelector(
+                `.answer-content[data-lang="${currentLang}"][data-detail="${currentDetail}"]`
+            );
+            if (!active) return;
+
+            const links = active.querySelectorAll('.citation-link');
+            links.forEach(a => { a.dataset.prevDisplay = a.style.display; a.style.display = 'none'; });
+            let text = '';
+            try {
+                text = active.innerText;
+            } finally {
+                links.forEach(a => { a.style.display = a.dataset.prevDisplay || ''; delete a.dataset.prevDisplay; });
+            }
+            text = stripCitations(text);
+
+            navigator.clipboard.writeText(text).then(() => {
+                const btn = document.getElementById('copy-btn');
+                const original = btn.textContent;
+                btn.textContent = 'Copied ✓';
+                setTimeout(() => { btn.textContent = original; }, 1500);
+            });
+        }
+
+        function cleanSnippet(t) {
+            return t
+                .normalize('NFKC')
+                .replace(/[\uFFFD\u0000-\u0008\u000B-\u001F\u007F-\u009F\uE000-\uF8FF\u00AD\u200B-\u200D\u2060\uFEFF]/g, '')
+                .replace(/\s+/g, ' ')
+                .replace(/\s+([.,;:])/g, '$1')
+                .trim();
+        }
+        document.querySelectorAll('.citation-card .snippet').forEach(el => {
+            el.textContent = cleanSnippet(el.textContent);
+        });
+
+        // ---------- Citations ----------
+        const citationData = {};
+        const citationDataEl = document.getElementById('citation-data-json');
+        if (citationDataEl) {
+            JSON.parse(citationDataEl.textContent).forEach(c => { citationData[c.id] = c; });
+        }
+
+        document.addEventListener('click', e => {
+            const el = e.target.closest('.citation-link, .citation-card');
+            if (!el) return;
+            e.preventDefault();
+
+            const data = citationData[el.dataset.citation];
+            if (!data) return;
+
+            if (!data.pdf_url) return;
+
+            const page = data.page;
+            const items = (data.highlights && data.highlights.length)
+                ? data.highlights
+                : ((data.rects || []).length ? [{ page: page, rects: data.rects }] : []);
+            const firstPage = items.length ? items[0].page : page;
+
+            toggleSidebar(true);
+
+            const targetUrl = data.pdf_url || currentPdfUrl;
+            if (!sameUrl(targetUrl, currentPdfUrl)) {
+                loadPdf(targetUrl, firstPage, items);
+            } else {
+                highlight = items.length ? { items: items } : null;
+                applyHighlight();
+                if (highlight) startJump(firstPage, '.hl-box');
+                else scrollToPage(page, false);
+            }
+
+            const name = data.pdf_name || data.source_pdf || '';
+            if (name) {
+                document.getElementById('preview-title').innerText = name;
+                const viewerMenu = document.getElementById('viewerMenu');
+                if (viewerMenu) {
+                    viewerMenu.querySelectorAll('.viewer-item').forEach(it => {
+                        it.classList.toggle('active', it.dataset.name === name);
+                    });
+                }
+            }
+            document.getElementById('clear-highlight-btn').classList.remove('d-none');
+        });
+
+        if (currentPdfUrl) loadPdf(currentPdfUrl, JUMP_PAGE, []);
+    </script>
+    {% endif %}
+</body>
+
+</html>

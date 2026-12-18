@@ -1,0 +1,15 @@
+Django==5.0
+langchain
+langchain-chroma
+chromadb
+pymupdf<2.0
+accelerate
+pypdf
+pdf2image
+pillow
+python-dotenv
+langchain-openai
+gunicorn
+whitenoise
+
+#Python 3.11.17

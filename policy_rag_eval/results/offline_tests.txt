@@ -1,0 +1,17 @@
+test_cas_strict_scope_and_both_pages (policy_rag_eval.test_pipeline.IntegrationTests.test_cas_strict_scope_and_both_pages) ... ok
+test_invalid_model_output (policy_rag_eval.test_pipeline.IntegrationTests.test_invalid_model_output) ... ok
+test_negative_bypasses_backend (policy_rag_eval.test_pipeline.IntegrationTests.test_negative_bypasses_backend) ... ok
+test_no_hits_bypasses_backend (policy_rag_eval.test_pipeline.IntegrationTests.test_no_hits_bypasses_backend) ... ok
+test_pipeline_quote_and_full_number (policy_rag_eval.test_pipeline.IntegrationTests.test_pipeline_quote_and_full_number) ... ok
+test_reject_invented_source (policy_rag_eval.test_pipeline.IntegrationTests.test_reject_invented_source) ... ok
+test_reject_nonexistent_quote (policy_rag_eval.test_pipeline.IntegrationTests.test_reject_nonexistent_quote) ... ok
+test_scope_guard_when_unfiltered (policy_rag_eval.test_pipeline.IntegrationTests.test_scope_guard_when_unfiltered) ... ok
+test_selection_boundary (policy_rag_eval.test_pipeline.IntegrationTests.test_selection_boundary) ... ok
+test_branch_normalization (policy_rag_eval.test_pipeline.UnitTests.test_branch_normalization) ... ok
+test_chunk_overlap (policy_rag_eval.test_pipeline.UnitTests.test_chunk_overlap) ... ok
+test_route (policy_rag_eval.test_pipeline.UnitTests.test_route) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 1.151s
+
+OK

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "Q6",
+    "_category": "Grants & Finance",
+    "question": "What guidelines are prescribed for obtaining financial grants for construction of buildings and other infrastructure, and what institutional process is involved?",
+    "expected_pdf_pages": [592, 593],
+    "expected_go_keywords": ["financial grant", "construction", "building", "infrastructure"],
+    "should_answer": true
+  },
+  {
+    "id": "Q7",
+    "_category": "Institutional Policy & Regulation",
+    "question": "What does the Compendium require institutions to do in preparation for NAAC assessment and accreditation, and what role does institutional-level preparation play?",
+    "expected_pdf_pages": [229, 230],
+    "expected_go_keywords": ["NAAC", "accreditation", "assessment"],
+    "should_answer": true
+  },
+  {
+    "id": "Q8",
+    "_category": "Admissions",
+    "question": "How did the Compendium address online admission at the undergraduate level, including the circumstances under which the admission period could be extended?",
+    "expected_pdf_pages": [599],
+    "expected_go_keywords": ["online admission", "undergraduate", "extension"],
+    "should_answer": true
+  },
+  {
+    "id": "Q9",
+    "_category": "Pay",
+    "question": "What is personal pay",
+    "expected_pdf_pages": [288],
+    "expected_go_keywords": ["Pay", "Allowance"],
+    "should_answer": true
+  },
+  {
+    "id": "Q10",
+    "_category": "Pay",
+    "question": "What are the casual leave rules recommended for teachers?",
+    "expected_pdf_pages": [288],
+    "expected_go_keywords": ["Levave", "Casual Leave"],
+    "should_answer": true
+  }
+]

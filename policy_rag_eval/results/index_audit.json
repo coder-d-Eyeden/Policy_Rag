@@ -1,0 +1,143 @@
+[
+  {
+    "volume": "I",
+    "pdf_pages": 653,
+    "body_pages": 638,
+    "sha256": "9363f4d2a6afbbdb9dd8081178f15bde3486acd54107d98d0b86dee241783168",
+    "orders": 96,
+    "covered_pages": 571,
+    "gap_pages": [
+      315,
+      316,
+      317,
+      318,
+      319,
+      320,
+      321,
+      322,
+      323,
+      324,
+      326,
+      376,
+      377,
+      378,
+      379,
+      380,
+      381,
+      382,
+      383,
+      384,
+      385,
+      386,
+      387,
+      388,
+      389,
+      390,
+      391,
+      392,
+      393,
+      394,
+      395,
+      396,
+      397,
+      398,
+      399,
+      400,
+      401,
+      402,
+      403,
+      404,
+      405,
+      406,
+      407,
+      408,
+      410,
+      411,
+      412,
+      413,
+      478,
+      479,
+      601,
+      602,
+      610,
+      611,
+      615,
+      616,
+      617,
+      618,
+      619,
+      620,
+      621,
+      622,
+      623,
+      624,
+      625,
+      626,
+      653
+    ],
+    "overlap_pages": [],
+    "page_number_mismatches": [
+      653
+    ],
+    "blank_pages": [],
+    "rejected_toc_rows": [],
+    "branch_counts": {
+      "Unknown": 12,
+      "Edn(U)": 84
+    }
+  },
+  {
+    "volume": "II",
+    "pdf_pages": 625,
+    "body_pages": 600,
+    "sha256": "45edc2dc93cc7fc2aed9bf281a88b6ee3b60ffd25bb1693e03856c19f67f26c1",
+    "orders": 218,
+    "covered_pages": 593,
+    "gap_pages": [
+      420,
+      421,
+      481,
+      482,
+      510,
+      516,
+      625
+    ],
+    "overlap_pages": [],
+    "page_number_mismatches": [
+      625
+    ],
+    "blank_pages": [],
+    "rejected_toc_rows": [],
+    "branch_counts": {
+      "Edn(A)": 31,
+      "Unknown": 10,
+      "Edn(T)": 25,
+      "Edn(CS)": 152
+    }
+  },
+  {
+    "volume": "III",
+    "pdf_pages": 460,
+    "body_pages": 447,
+    "sha256": "d349298b4cbe174f48f73e6e7ed178f46cdb729173bece9787b5bea19ebfd698",
+    "orders": 90,
+    "covered_pages": 446,
+    "gap_pages": [
+      460
+    ],
+    "overlap_pages": [],
+    "page_number_mismatches": [
+      460
+    ],
+    "blank_pages": [],
+    "rejected_toc_rows": [],
+    "branch_counts": {
+      "Edn(SE)": 1,
+      "Unknown": 66,
+      "Edn(B)": 7,
+      "F(Y)": 10,
+      "F(P)": 5,
+      "Edn(U)": 1
+    }
+  }
+]

@@ -1,0 +1,5 @@
+{"id":"N14","query":"What was the exact number of West Bengal Student Credit Card applications approved statewide during the 2024–25 financial year?","expected_status":"out_of_scope_period"}
+{"id":"N15","query":"What is the current 2026 application deadline for the West Bengal Kanyashree K-3 scholarship?","expected_status":"out_of_scope_period"}
+{"id":"N16","query":"What is the total amount of scholarship distributed under the Kanyashree K-3 scheme across West Bengal during the 2024–25 financial year?","expected_status":"out_of_scope_period"}
+{"id":"AMB01","query":"What are the leave rules for government college teachers?","expected_status":"clarification"}
+{"id":"AMB02","query":"Compare promotion rules for state-aided universities and Government Engineering Colleges","expected_status":"clarification"}

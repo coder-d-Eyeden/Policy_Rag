@@ -1,0 +1,1282 @@
+[
+  {
+    "id": "Q1",
+    "question": "What are the prescribed recruitment rules for direct recruitment of Assistant Professors in Engineering and Technology faculties, and what qualifications and conditions must institutions follow?",
+    "answer_full": "The prescribed recruitment rules for direct recruitment of Assistant Professors in Engineering and Technology faculties are as follows:\n\n1. The candidate must have a Master's degree with first class or equivalent at B.E or M.E in relevant branch of Engineering (Engg) and Technology (Tech).\n2. The candidate must have a minimum of 8 (eight) years experience of teaching or research in a position equivalent to Assistant Professor in a University, College or reputed research institution/ industry.\n3. The candidate must have published papers in refereed journals and/or presented at conferences.\n4. If a class/division is not awarded and if a Grade point System is adopted, the CGPA will be converted into equivalent marks as follows:\n   - Grade Point: 6.25, Equivalent Percentage: 55%\n   - Grade Point: 6.75, Equivalent Percentage: 60%\n   - Grade Point: 7.25, Equivalent Percentage: 65%\n   - Grade Point: 7.75, Equivalent Percentage: 70%\n   - Grade Point: 8.25, Equivalent Percentage: 75%\n5. Relevant/ allied disciplines in each case, good academic record and maximum age limit may be decided by the appropriate bodies of the concerned university.\n6. The selection committee and the selection criteria based on the candidates' academic record, domain knowledge, teaching ability, research/ teaching experience, performance in his/ her previous academic/ research positions in the colleges/ universities/ research institutes/ industries and other related aspects may be decided by the appropriate bodies of the concerned university taking into consideration as far as practicable, the relevant guidelines of UGC in such matters.\n7. A relaxation of 5% in the marks may be provided for the candidates belonging to SC/ST/ Differently-abled (physically as well as visually) categories at the Masters level required to satisfy the minimum eligibility criteria.\n8. The State Government norms regarding reservation [ SC - 22%; ST - 6%; OBC (i) 10% for Category - A, (ii) 7% for Category - B; and Differently-abled Categories- 3%] as amended time to time should be followed.\n\nThe qualifications and conditions that institutions must follow are:\n\n1. The candidate must have a Master's degree with first class or equivalent at B.E or M.E in relevant branch of Engineering (Engg) and Technology (Tech).\n2. The candidate must have a minimum of 8 (eight) years experience of teaching or research in a position equivalent to Assistant Professor in a University, College or reputed research institution/ industry.\n3. The candidate must have published papers in refereed journals and/or presented at conferences.\n4. The candidate must have good academic record and relevant/ allied disciplines in each case, and maximum age limit may be decided by the appropriate bodies of the concerned university.\n5. The selection committee and the selection criteria based on the candidates' academic record, domain knowledge, teaching ability, research/ teaching experience, performance in his/ her previous academic/ research positions in the colleges/ universities/ research institutes/ industries and other related aspects may be decided by the appropriate bodies of the concerned university taking into consideration as far as practicable, the relevant guidelines of UGC in such matters.\n6. A relaxation of 5% in the marks may be provided for the candidates belonging to SC/ST/ Differently-abled (physically as well as visually) categories at the Masters level required to satisfy the minimum eligibility criteria.\n\n[Source: [2], [5], [6]]",
+    "latency_sec": 63.67,
+    "should_answer": true,
+    "refused": false,
+    "refusal_correct": true,
+    "retrieval": {
+      "hit_at_k": true,
+      "mrr": 0.5,
+      "precision_at_k": 0.125,
+      "first_hit_rank": 2
+    },
+    "expected_pdf_pages": [
+      462,
+      463,
+      464
+    ],
+    "matched_pages": [
+      462,
+      463,
+      464
+    ],
+    "retrieved_pages": [
+      {
+        "source_id": 1,
+        "pdf_pages": [
+          473,
+          474,
+          475,
+          476
+        ],
+        "hit": false
+      },
+      {
+        "source_id": 2,
+        "pdf_pages": [
+          462,
+          463,
+          464
+        ],
+        "hit": true
+      },
+      {
+        "source_id": 3,
+        "pdf_pages": [
+          435,
+          436,
+          437,
+          438,
+          439,
+          440,
+          441,
+          442,
+          443
+        ],
+        "hit": false
+      },
+      {
+        "source_id": 4,
+        "pdf_pages": [
+          429,
+          430,
+          431,
+          432,
+          433,
+          434
+        ],
+        "hit": false
+      },
+      {
+        "source_id": 5,
+        "pdf_pages": [
+          449,
+          450,
+          451,
+          452,
+          453,
+          454,
+          455,
+          456,
+          457,
+          458,
+          459,
+          460,
+          461
+        ],
+        "hit": false
+      },
+      {
+        "source_id": 6,
+        "pdf_pages": [
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50
+        ],
+        "hit": false
+      },
+      {
+        "source_id": 7,
+        "pdf_pages": [
+          444,
+          445,
+          446,
+          447,
+          448
+        ],
+        "hit": false
+      },
+      {
+        "source_id": 8,
+        "pdf_pages": [
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50
+        ],
+        "hit": false
+      }
+    ],
+    "cited_sources": [
+      {
+        "source_id": 2,
+        "pdf_pages": "[462, 463, 464]",
+        "go_no": "No. 142-Edn(U)/lU-91/10",
+        "go_date": "28-02-2011",
+        "preview": "447  Important Govt. Orders, Notifications, Circulars  and Allied Matters of Universities Government of West Bengal   Hi"
+      },
+      {
+        "source_id": 5,
+        "pdf_pages": "449-461 (13 pages)",
+        "go_no": "No. 141 - Edn(U)/lU-91- 08/11",
+        "go_date": "28-02-2011",
+        "preview": "O T E : 1) In the case of promotion to the post of Assistant Registrar and equivalent posts, the Educational  qualificat"
+      },
+      {
+        "source_id": 6,
+        "pdf_pages": "39-50 (12 pages)",
+        "go_no": "No. F.3-1/94(PS)",
+        "go_date": "24-12-1998",
+        "preview": "an equivalent grade/scale of pay as the post of a Lecturer. 8.2.0 The qualifications for the post were not lower than th"
+      }
+    ],
+    "faithfulness": 5,
+    "relevance": 5,
+    "judge_reason": "The answer fully addresses the question and is directly supported by the context."
+  },
+  {
+    "id": "Q2",
+    "question": "What rules are prescribed for direct recruitment of Associate Professors and Professors in Engineering and Technology faculties, and how do they differ from the rules for Assistant Professors?",
+    "answer_full": "To answer the query, we need to examine the rules prescribed for direct recruitment of Associate Professors and Professors in Engineering and Technology faculties, and how they differ from the rules for Assistant Professors.\n\nFrom the Extracted Text, we can see that the rules for Associate Professors and Professors are specified in G.O. No. 430-Edn(U)/lU-91/10, dated 03-05-2012, and G.O. No. 121-Edn(U)/lU-91/10, dated 21-02-2011.\n\nFor Associate Professors and Professors, the minimum eligibility criteria are:\n- A Ph.D. degree with first class or equivalent at Bachelor's or Master's degree in the concerned or allied or relevant branch of Engineering and Technology.\n- A minimum of 8 (eight) years experience of teaching or research at the level of Assistant Professor (in the revised pay band of Rs. 15,600 - 39,100 with Academic Grade pay of Rs. 6000 or higher) or lecturer or equivalent grade excluding the period spent on obtaining the research degree.\n- For candidates from industry and profession, the qualification is the same as above with industrial/professional experience of 8 (eight) years in a position equivalent to the level of Assistant Professor (in the revised pay band of Rs. 15,600 - 39,100 with Academic Grade pay of Rs. 6000 or higher) or lecturer.\n\nFor Assistant Professors, the minimum eligibility criteria are:\n- Master's degree with first class or equivalent at B.E or M.E. in relevant branch of Engineering (Engg.) and Technology (Tech.)\n- For recruitment of all categories of teaching positions, the minimum eligibility criteria are:\n  - Good academic record with at least 55% marks (or an equivalent grade in a point scale wherever grading system is followed) at the Masters Degree level in a relevant subject.\n  - At least a second class Three Years’ Bachelor’s Degree with Honours/ Major in the relevant/ allied subject.\n  - The candidate must have cleared the National Eligibility Test (NET) conducted by the UGC (CSIR) or similar test accredited by the UGC like NET/SLET.\n\nComparing the rules for Associate Professors and Professors with those for Assistant Professors, we can see that the minimum eligibility criteria for Associate Professors and Professors require a Ph.D. degree, whereas for Assistant Professors, the minimum eligibility criteria require only a Master's degree. Additionally, the experience requirement for Associate Professors and Professors is 8 years, whereas for Assistant Professors, the minimum eligibility criteria require a minimum of 8 years of experience as Assistant Professor or lecturer, or industrial/professional experience of 8 years.\n\nTherefore, the rules for direct recruitment of Associate Professors and Professors in Engineering and Technology faculties differ from those for Assistant Professors in terms of the minimum eligibility criteria, experience requirements, and the requirement for clearing the National Eligibility Test (NET) for Assistant Professors.\n\n[1] G.O. No. 430-Edn(U)/lU-91/10, dated 03-05-2012\n[2] G.O. No. 121-Edn(U)/lU-91/10, dated 21-02-2011\n[3] G.O. No. 142-Edn(U)/lU-91/10, dated 28-02-2011\n[4] G.O. No. 142-Edn(U)/lU-91/10, dated 28-02-2011\n[5] G.O. No. 30 - Edn(U)/lU-91/10, dated 14-01-2011\n[6] G.O. No. 1343 - Edn (U)/lU-41/11(Pt), dated 07-12-2017\n[7] G.O. No. 141 - Edn(U)/lU-91-08/11, dated 28-02-2011\n[8] G.O. No. F.3-1/94(PS), dated 24-12-1998",
+    "latency_sec": 82.08,
+    "should_answer": true,
+    "refused": false,
+    "refusal_correct": true,
+    "retrieval": {
+      "hit_at_k": true,
+      "mrr": 1.0,
+      "precision_at_k": 0.125,
+      "first_hit_rank": 1
+    },
+    "expected_pdf_pages": [
+      473,
+      474,
+      475,
+      476
+    ],
+    "matched_pages": [
+      473,
+      474,
+      475,
+      476
+    ],
+    "retrieved_pages": [
+      {
+        "source_id": 1,
+        "pdf_pages": [
+          473,
+          474,
+          475,
+          476
+        ],
+        "hit": true
+      },
+      {
+        "source_id": 2,
+        "pdf_pages": [
+          435,
+          436,
+          437,
+          438,
+          439,
+          440,
+          441,
+          442,
+          443
+        ],
+        "hit": false
+      },
+      {
+        "source_id": 3,
+        "pdf_pages": [
+          480,
+          481,
+          482,
+          483,
+          484,
+          485,
+          486,
+          487,
+          488,
+          489,
+          490,
+          491,
+          492,
+          493,
+          494,
+          495,
+          496,
+          497,
+          498,
+          499,
+          500,
+          501,
+          502,
+          503,
+          504,
+          505,
+          506,
+          507,
+          508,
+          509,
+          510,
+          511,
+          512,
+          513,
+          514
+        ],
+        "hit": false
+      },
+      {
+        "source_id": 4,
+        "pdf_pages": [
+          462,
+          463,
+          464
+        ],
+        "hit": false
+      },
+      {
+        "source_id": 5,
+        "pdf_pages": [
+          429,
+          430,
+          431,
+          432,
+          433,
+          434
+        ],
+        "hit": false
+      },
+      {
+        "source_id": 6,
+        "pdf_pages": [
+          627,
+          628,
+          629,
+          630,
+          631,
+          632,
+          633,
+          634,
+          635,
+          636,
+          637,
+          638,
+          639,
+          640,
+          641,
+          642,
+          643,
+          644,
+          645,
+          646,
+          647,
+          648,
+          649,
+          650,
+          651,
+          652
+        ],
+        "hit": false
+      },
+      {
+        "source_id": 7,
+        "pdf_pages": [
+          449,
+          450,
+          451,
+          452,
+          453,
+          454,
+          455,
+          456,
+          457,
+          458,
+          459,
+          460,
+          461
+        ],
+        "hit": false
+      },
+      {
+        "source_id": 8,
+        "pdf_pages": [
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50
+        ],
+        "hit": false
+      }
+    ],
+    "cited_sources": [
+      {
+        "source_id": 1,
+        "pdf_pages": "473-476 (4 pages)",
+        "go_no": "No. 430-Edn(U)/lU-91/10",
+        "go_date": "03-05-2012",
+        "preview": "458  Compendium Government of West Bengal   Higher Education Department   University Branch   Bikash Bhavan, Bidhannagar"
+      },
+      {
+        "source_id": 2,
+        "pdf_pages": "435-443 (9 pages)",
+        "go_no": "No.121 - Edn(U)/lU-91/10",
+        "go_date": "21-02-2011",
+        "preview": "420  Compendium Government of West Bengal   Higher Education Department   University Branch   Bikash Bhavan, Bidhannagar"
+      },
+      {
+        "source_id": 3,
+        "pdf_pages": "480-514 (35 pages)",
+        "go_no": "No. 1197(28) Edn(U)/lU- 41/ll(Pt)",
+        "go_date": "31-12-2012",
+        "preview": "g necessary API scores using  PBAS proforma) prescribed under this Scheme. 6.3.3 )or teachers of Neta-i 6ubhas Open Univ"
+      },
+      {
+        "source_id": 4,
+        "pdf_pages": "[462, 463, 464]",
+        "go_no": "No. 142-Edn(U)/lU-91/10",
+        "go_date": "28-02-2011",
+        "preview": "447  Important Govt. Orders, Notifications, Circulars  and Allied Matters of Universities Government of West Bengal   Hi"
+      },
+      {
+        "source_id": 5,
+        "pdf_pages": "429-434 (6 pages)",
+        "go_no": "No. 30 - Edn(U)/lU-91/10",
+        "go_date": "14-01-2011",
+        "preview": "414  Compendium Government of West Bengal   Higher Education Department   University Branch   Bikash Bhavan, Bidhannagar"
+      },
+      {
+        "source_id": 6,
+        "pdf_pages": "627-652 (26 pages)",
+        "go_no": "No. 1343 - Edn (U)/lU- 41/11(Pt)",
+        "go_date": "07-12-2017",
+        "preview": ". The minimum  API required by teachers for eligibility for promotion is fixed in Table II (A). A list of items and  sco"
+      },
+      {
+        "source_id": 7,
+        "pdf_pages": "449-461 (13 pages)",
+        "go_no": "No. 141 - Edn(U)/lU-91- 08/11",
+        "go_date": "28-02-2011",
+        "preview": "O T E : 1) In the case of promotion to the post of Assistant Registrar and equivalent posts, the Educational  qualificat"
+      },
+      {
+        "source_id": 8,
+        "pdf_pages": "39-50 (12 pages)",
+        "go_no": "No. F.3-1/94(PS)",
+        "go_date": "24-12-1998",
+        "preview": "Deptt. of Education) may be seen at Appendix-I. 2.2.0 Pay scales for academic staff of the Departments of Adult and Cont"
+      }
+    ],
+    "faithfulness": 5,
+    "relevance": 5,
+    "judge_reason": "The answer accurately and completely addresses the question by comparing the rules for Associate Professors and Professors with those for Assistant Professors, highlighting the differences in minimum eligibility criteria, experience requirements, and the requirement for clearing the National Eligibility Test (NET) for Assistant Professors."
+  },
+  {
+    "id": "Q3",
+    "question": "What provisions does the Compendium make for persons with disabilities in higher educational institutions, and what specific facilities or relaxations should institutions provide?",
+    "answer_full": "The Compendium makes the following provisions for persons with disabilities in higher educational institutions:\n\n* Reduction in payment of Examination fees and Application fees: Examination fees and application fees for all examinations conducted by any State-aided University or any Government-aided college and the West Bengal College Service Commission shall be reduced to 40% of the total fees prescribed on this behalf, for Persons with disabilities.\n* Relaxation of Marks: Persons with disabilities shall be provided with relaxation of 5% marks for admission to any course in any State-aided Universities or Government-aided Colleges and also for selection in the Joint Entrance Examinations.\n* Relaxation in the duration of Examinations: Persons with disability shall be provided with 20 minutes of extra time in the academic or competitive examinations conducted by any State-aided University, Government-aided College, the West Bengal Joint Entrance Examinations Board, and the West Bengal Colleges Service Commission.\n* Relaxation of Upper Age limit: Persons with disability shall be eligible for a relaxation of the upper age limit up to a maximum of 5 years for admission to any course in a State-aided University, Government-aided College. A similar relaxation shall be opened to persons with disability for participating in the Joint Entrance Examinations.\n\n[1] [2] [3] [4] [5] [6] [7] [8]",
+    "latency_sec": 28.3,
+    "should_answer": true,
+    "refused": false,
+    "refusal_correct": true,
+    "retrieval": {
+      "hit_at_k": true,
+      "mrr": 1.0,
+      "precision_at_k": 0.125,
+      "first_hit_rank": 1
+    },
+    "expected_pdf_pages": [
+      597,
+      598
+    ],
+    "matched_pages": [
+      597,
+      598
+    ],
+    "retrieved_pages": [
+      {
+        "source_id": 1,
+        "pdf_pages": [
+          597,
+          598
+        ],
+        "hit": true
+      },
+      {
+        "source_id": 2,
+        "pdf_pages": [
+          562,
+          563,
+          564,
+          565,
+          566,
+          567,
+          568,
+          569,
+          570,
+          571
+        ],
+        "hit": false
+      },
+      {
+        "source_id": 3,
+        "pdf_pages": [
+          471,
+          472
+        ],
+        "hit": false
+      },
+      {
+        "source_id": 4,
+        "pdf_pages": [
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50
+        ],
+        "hit": false
+      },
+      {
+        "source_id": 5,
+        "pdf_pages": [
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          155,
+          156,
+          157,
+          158,
+          159,
+          160,
+          161,
+          162,
+          163,
+          164,
+          165,
+          166,
+          167,
+          168,
+          169,
+          170,
+          171,
+          172,
+          173,
+          174,
+          175,
+          176,
+          177,
+          178,
+          179,
+          180,
+          181,
+          182,
+          183,
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191,
+          192,
+          193,
+          194,
+          195,
+          196,
+          197,
+          198,
+          199,
+          200,
+          201,
+          202,
+          203,
+          204,
+          205,
+          206,
+          207,
+          208,
+          209,
+          210,
+          211,
+          212,
+          213,
+          214,
+          215,
+          216,
+          217,
+          218,
+          219,
+          220,
+          221,
+          222,
+          223,
+          224,
+          225,
+          226,
+          227,
+          228
+        ],
+        "hit": false
+      },
+      {
+        "source_id": 6,
+        "pdf_pages": [
+          515,
+          516,
+          517,
+          518,
+          519,
+          520,
+          521,
+          522,
+          523,
+          524,
+          525,
+          526,
+          527,
+          528,
+          529,
+          530
+        ],
+        "hit": false
+      },
+      {
+        "source_id": 7,
+        "pdf_pages": [
+          285,
+          286,
+          287,
+          288,
+          289,
+          290,
+          291,
+          292,
+          293,
+          294,
+          295,
+          296,
+          297,
+          298,
+          299,
+          300
+        ],
+        "hit": false
+      },
+      {
+        "source_id": 8,
+        "pdf_pages": [
+          327,
+          328,
+          329,
+          330,
+          331,
+          332,
+          333,
+          334,
+          335
+        ],
+        "hit": false
+      }
+    ],
+    "cited_sources": [
+      {
+        "source_id": 1,
+        "pdf_pages": "[597, 598]",
+        "go_no": "No. 526-Edn(U)/lU- 137/14",
+        "go_date": "29-05-2015",
+        "preview": "582  Compendium GOVERNMENT OF WEST BENGAL HIGHER EUDCATION DEPARTMENT (UNIVERSITY BRANCH) BIKASH BHABAN, SALT LAKE KOLKA"
+      },
+      {
+        "source_id": 2,
+        "pdf_pages": "562-571 (10 pages)",
+        "go_no": "No. 65-Edn (U)/lU-89/13",
+        "go_date": "16-01-2014",
+        "preview": "547  Important Govt. Orders, Notifications, Circulars  and Allied Matters of Universities GOVERNMENT OF WEST BENGAL HIGH"
+      },
+      {
+        "source_id": 3,
+        "pdf_pages": "[471, 472]",
+        "go_no": "No. 798(14)-Edn(U)/ lU(C)-53/11",
+        "go_date": "13-10-2011",
+        "preview": "456  Compendium Government of West Bengal   Higher Education Department   University Branch  Bikash Bhavan, (6th Floor),"
+      },
+      {
+        "source_id": 4,
+        "pdf_pages": "39-50 (12 pages)",
+        "go_no": "No. F.3-1/94(PS)",
+        "go_date": "24-12-1998",
+        "preview": "24  Compendium डॉ. जी. डी. शमा\u0016 Dr. G. D. SHARMA SECRETARY िव\u0013िव\u0012ालय अनुदान आयोग बाहादुरशाह जफर माग\u0016 नई िद\u0001ी-110 002 UNI"
+      },
+      {
+        "source_id": 5,
+        "pdf_pages": "61-228 (168 pages)",
+        "go_no": "WBUTTEPA/23/2015",
+        "go_date": "02-06-2015",
+        "preview": "al and society. Ɣ Limitation of inclusive set up in education. Unit II Legal and policy perspectives: Ɣ Important intern"
+      },
+      {
+        "source_id": 6,
+        "pdf_pages": "515-530 (16 pages)",
+        "go_no": "No. 142-Edn (U)/lU-95/12",
+        "go_date": "31-01-2013",
+        "preview": "500  Compendium GOVERNMENT OF WEST BENGAL HIGHER EDUCATION DEPARTMENT (University Branch) BIKASH BHABAN, SALT LAKE KOLKA"
+      },
+      {
+        "source_id": 7,
+        "pdf_pages": "285-300 (16 pages)",
+        "go_no": "85-Edn(U)",
+        "go_date": "31-01-2000",
+        "preview": "270  Compendium Government of West Bengal Higher Education Department University Education Branch Bikash Bhavan, Bidhan "
+      },
+      {
+        "source_id": 8,
+        "pdf_pages": "327-335 (9 pages)",
+        "go_no": "524-Edn(U)",
+        "go_date": "23-06-2000",
+        "preview": "312  Compendium Government of West Bengal Higher Education Department University Education Branch Bikash Bhavan, Salt La"
+      }
+    ],
+    "faithfulness": 5,
+    "relevance": 5,
+    "judge_reason": "The answer accurately and comprehensively addresses the question, covering all the provisions made by the Compendium for persons with disabilities in higher educational institutions."
+  },
+  {
+    "id": "Q4",
+    "question": "How does the Compendium address reservation for persons with disabilities in admission, and what procedure should institutions follow to implement it?",
+    "answer_full": "To address the query, we must follow the instructions provided.\n\nThe query is: \"How does the Compendium address reservation for persons with disabilities in admission, and what procedure should institutions follow to implement it?\"\n\nThe extracted text provides information on reservation for persons with disabilities in admission. According to the extracted text, the Compendium directs that the following relaxations/facilities be given to the Persons with Disabilities in every State-aided Higher Educational Institutions:\n\n(a) Reduction in payment of Examination fees and Application fees:\n   Examination fees in respect of all examinations conducted by any State-aided University or any Government-aided college and application fees for participating in any selection/recruitment process conducted by any such University or college or the West Bengal College Service Commission shall be reduced to 40% of the total fees prescribed on this behalf, for Persons with disabilities.\n\n(b) Relaxation of Marks:\n   Persons with disabilities shall be provided with relaxation of 5% marks for admission to any course in any State-aided Universities or Government-aided Colleges and also for selection in the Joint Entrance Examinations.\n\n(c) Relaxation in the duration of Examinations:\n   Persons with disability shall be provided with 20 minutes of extra time in the academic or competitive examinations conducted by any State-aided University, Government-aided College, the West Bengal Joint Entrance Examinations Board, and the West Bengal Colleges Service Commission.\n\n(d) Relaxation of Upper Age Limit:\n   Persons with disability shall be eligible for a relaxation of the upper age limit up to a maximum of 5 years for admission to any course in a State-aided University, Government-aided College. A similar relaxation shall be opened to persons with disability for participating in the Joint Entrance Examinations.\n\nThe extracted text also provides a procedure to be followed for reservation of persons with disabilities for admission, as per the guidelines of the Department of Personnel and Training, Government of India.\n\nThe procedure includes:\n\n* Sending a requisition notice to the Employment Exchange, the SSC, the UPSC etc. and while advertising the vacancies, indicating clearly the number of vacancies reserved for SCs/STs/OBCs/Ex-Servicemen/ Persons suffering from Blindness or Low Vision/Persons suffering from Hearing Impairment/Persons suffering from Locomotor Disability or Cerebral Palsy.\n* Indicating that the post is identified for persons with disabilities suffering from blindness or low vision; hearing impairment; and/or locomotor disability or cerebral palsy, as the case may be, and that the persons with disabilities belonging to the category/categories for which the post is identified shall be allowed to apply even if no vacancies are reserved for them.\n* Indicating the categories of disabilities viz blindness or low vision, hearing impairment and locomotor disability or cerebral palsy, for which the post is identified suitable along with functional classification and physical requirements for performing the duties attached to the post.\n* Indicating that persons suffering from not less than 40% of the relevant disability shall alone be eligible for the benefit of reservation.\n\nTherefore, the Compendium addresses reservation for persons with disabilities in admission by providing relaxations/facilities and a procedure to be followed for reservation. The procedure involves sending a requisition notice to the Employment Exchange, the SSC, the UPSC etc. and while advertising the vacancies, indicating clearly the number of vacancies reserved for SCs/STs/OBCs/Ex-Servicemen/ Persons suffering from Blindness or Low Vision/Persons suffering from Hearing Impairment/Persons suffering from Locomotor Disability or Cerebral Palsy.\n\nThe answer is based on the extracted text, and no outside knowledge or assumptions have been used.",
+    "latency_sec": 45.48,
+    "should_answer": true,
+    "refused": false,
+    "refusal_correct": true,
+    "retrieval": {
+      "hit_at_k": true,
+      "mrr": 0.5,
+      "precision_at_k": 0.75,
+      "first_hit_rank": 2
+    },
+    "expected_pdf_pages": [
+      562,
+      563,
+      564,
+      565,
+      566,
+      567,
+      568,
+      569,
+      570,
+      571
+    ],
+    "matched_pages": [
+      562,
+      563,
+      564,
+      565,
+      566,
+      567,
+      568,
+      569,
+      570,
+      571
+    ],
+    "retrieved_pages": [
+      {
+        "source_id": 1,
+        "pdf_pages": [
+          597,
+          598
+        ],
+        "hit": false
+      },
+      {
+        "source_id": 2,
+        "pdf_pages": [
+          562,
+          563,
+          564,
+          565,
+          566,
+          567,
+          568,
+          569,
+          570,
+          571
+        ],
+        "hit": true
+      },
+      {
+        "source_id": 3,
+        "pdf_pages": [
+          562,
+          563,
+          564,
+          565,
+          566,
+          567,
+          568,
+          569,
+          570,
+          571
+        ],
+        "hit": true
+      },
+      {
+        "source_id": 4,
+        "pdf_pages": [
+          562,
+          563,
+          564,
+          565,
+          566,
+          567,
+          568,
+          569,
+          570,
+          571
+        ],
+        "hit": true
+      },
+      {
+        "source_id": 5,
+        "pdf_pages": [
+          562,
+          563,
+          564,
+          565,
+          566,
+          567,
+          568,
+          569,
+          570,
+          571
+        ],
+        "hit": true
+      },
+      {
+        "source_id": 6,
+        "pdf_pages": [
+          562,
+          563,
+          564,
+          565,
+          566,
+          567,
+          568,
+          569,
+          570,
+          571
+        ],
+        "hit": true
+      },
+      {
+        "source_id": 7,
+        "pdf_pages": [
+          562,
+          563,
+          564,
+          565,
+          566,
+          567,
+          568,
+          569,
+          570,
+          571
+        ],
+        "hit": true
+      },
+      {
+        "source_id": 8,
+        "pdf_pages": [
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          155,
+          156,
+          157,
+          158,
+          159,
+          160,
+          161,
+          162,
+          163,
+          164,
+          165,
+          166,
+          167,
+          168,
+          169,
+          170,
+          171,
+          172,
+          173,
+          174,
+          175,
+          176,
+          177,
+          178,
+          179,
+          180,
+          181,
+          182,
+          183,
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191,
+          192,
+          193,
+          194,
+          195,
+          196,
+          197,
+          198,
+          199,
+          200,
+          201,
+          202,
+          203,
+          204,
+          205,
+          206,
+          207,
+          208,
+          209,
+          210,
+          211,
+          212,
+          213,
+          214,
+          215,
+          216,
+          217,
+          218,
+          219,
+          220,
+          221,
+          222,
+          223,
+          224,
+          225,
+          226,
+          227,
+          228
+        ],
+        "hit": false
+      }
+    ],
+    "cited_sources": [],
+    "faithfulness": 5,
+    "relevance": 5,
+    "judge_reason": "The answer is fully grounded and directly addresses the question."
+  },
+  {
+    "id": "Q5",
+    "question": "What are the rules regarding residential/domicile certificates for students, and who is authorised to issue such certificates for admission-related purposes?",
+    "answer_full": "The rules regarding residential/domicile certificates for students are as follows:\n\n* A Residential/Domicile Certificate may be issued by the following authorities of the Central/State Government having local jurisdiction over the place of permanent residence of the candidate or his/her parent, as the case may be:\n\t+ District Magistrate\n\t+ Additional District Magistrate\n\t+ Deputy Magistrate & Deputy Collector\n\t+ Sub-Divisional Officer\n\t+ Block Development Officer\n\t+ Superintendent of Police\n\t+ Additional Superintendent of Police\n\t+ Sub-divisional Police Officer or Deputy Superintendent of Police\n\t+ Commissioner, Additional Commissioner, Joint Commissioner, Deputy Commissioner, Assistant Commissioner or Police Commissionerate\n\t+ Judicial Magistrate of any rank or position in the concerned district or Metropolitan locality or Judge/Judicial Officers of the Hon’ble Calcutta High Court or the Hon’ble Supreme Court of India\n\t+ Commissioner, Additional Commissioner, Joint Commissioner, Assistant Commissioner of Municipal Corporation\n\t+ Executive Officer of Municipality\n\t+ Assistant Secretary/equivalent or above in the Secretariat to the Government of West Bengal (including GTA) or Central Government\n\t+ Deputy Director or above in the Directorate to the Government of West Bengal or Central Government\n* The Residential/Domicile Certificate may be issued in two types: Type A-I and Type A-II.\n* Type A-I is issued for candidates residing in the State of West Bengal continuously at least for the last ten years as on 1st January 2013.\n* Type A-II is issued for candidates not residing in the State of West Bengal but whose parents are permanent residents of West Bengal having their permanent home address within the State.\n\nThe authorized person to issue the Residential/Domicile Certificate is the Head of the Institution from which the candidate has passed his/her 10+2 examination or 10+2+3 examination.",
+    "latency_sec": 33.89,
+    "should_answer": true,
+    "refused": false,
+    "refusal_correct": true,
+    "retrieval": {
+      "hit_at_k": true,
+      "mrr": 1.0,
+      "precision_at_k": 0.25,
+      "first_hit_rank": 1
+    },
+    "expected_pdf_pages": [
+      572,
+      573,
+      574,
+      575,
+      576
+    ],
+    "matched_pages": [
+      572,
+      573,
+      574,
+      575,
+      576
+    ],
+    "retrieved_pages": [
+      {
+        "source_id": 1,
+        "pdf_pages": [
+          572,
+          573,
+          574,
+          575,
+          576
+        ],
+        "hit": true
+      },
+      {
+        "source_id": 2,
+        "pdf_pages": [
+          515,
+          516,
+          517,
+          518,
+          519,
+          520,
+          521,
+          522,
+          523,
+          524,
+          525,
+          526,
+          527,
+          528,
+          529,
+          530
+        ],
+        "hit": false
+      },
+      {
+        "source_id": 3,
+        "pdf_pages": [
+          572,
+          573,
+          574,
+          575,
+          576
+        ],
+        "hit": true
+      },
+      {
+        "source_id": 4,
+        "pdf_pages": [
+          515,
+          516,
+          517,
+          518,
+          519,
+          520,
+          521,
+          522,
+          523,
+          524,
+          525,
+          526,
+          527,
+          528,
+          529,
+          530
+        ],
+        "hit": false
+      },
+      {
+        "source_id": 5,
+        "pdf_pages": [
+          515,
+          516,
+          517,
+          518,
+          519,
+          520,
+          521,
+          522,
+          523,
+          524,
+          525,
+          526,
+          527,
+          528,
+          529,
+          530
+        ],
+        "hit": false
+      },
+      {
+        "source_id": 6,
+        "pdf_pages": [
+          562,
+          563,
+          564,
+          565,
+          566,
+          567,
+          568,
+          569,
+          570,
+          571
+        ],
+        "hit": false
+      },
+      {
+        "source_id": 7,
+        "pdf_pages": [
+          515,
+          516,
+          517,
+          518,
+          519,
+          520,
+          521,
+          522,
+          523,
+          524,
+          525,
+          526,
+          527,
+          528,
+          529,
+          530
+        ],
+        "hit": false
+      },
+      {
+        "source_id": 8,
+        "pdf_pages": [
+          562,
+          563,
+          564,
+          565,
+          566,
+          567,
+          568,
+          569,
+          570,
+          571
+        ],
+        "hit": false
+      }
+    ],
+    "cited_sources": [],
+    "faithfulness": 5,
+    "relevance": 5,
+    "judge_reason": "The answer is fully grounded in the context and directly addresses the question."
+  }
+]

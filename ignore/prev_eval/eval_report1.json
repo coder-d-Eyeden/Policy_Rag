@@ -1,0 +1,146 @@
+[
+  {
+    "id": "Q1",
+    "question": "What are the prescribed recruitment rules for direct recruitment of Assistant Professors in Engineering and Technology faculties, and what qualifications and conditions must institutions follow?",
+    "answer_preview": "Based on the provided text, the prescribed recruitment rules for direct recruitment of Assistant Professors in Engineering and Technology faculties are as follows:\n\n* Minimum Eligibility Criteria:\n\t+ ",
+    "latency_sec": 18.88,
+    "should_answer": true,
+    "refused": false,
+    "refusal_correct": true,
+    "retrieval": {
+      "hit_at_k": true,
+      "mrr": 0.5,
+      "precision_at_k": 0.125,
+      "first_hit_rank": 2
+    },
+    "faithfulness": 5,
+    "relevance": 5,
+    "judge_reason": "The answer accurately reflects the recruitment rules for Assistant Professors in Engineering and Technology faculties as specified in the provided text."
+  },
+  {
+    "id": "Q2",
+    "question": "What rules are prescribed for direct recruitment of Associate Professors and Professors in Engineering and Technology faculties, and how do they differ from the rules for Assistant Professors?",
+    "answer_preview": "The rules prescribed for direct recruitment of Associate Professors and Professors in Engineering and Technology faculties differ from those for Assistant Professors in the following ways:\n\n1. **Minim",
+    "latency_sec": 31.21,
+    "should_answer": true,
+    "refused": true,
+    "refusal_correct": false,
+    "retrieval": {
+      "hit_at_k": true,
+      "mrr": 1.0,
+      "precision_at_k": 0.125,
+      "first_hit_rank": 1
+    },
+    "faithfulness": null,
+    "relevance": null,
+    "judge_reason": "Refusal mismatch — see refusal_correct."
+  },
+  {
+    "id": "Q3",
+    "question": "What provisions does the Compendium make for persons with disabilities in higher educational institutions, and what specific facilities or relaxations should institutions provide?",
+    "answer_preview": "The Compendium makes the following provisions for persons with disabilities in higher educational institutions:\n\n(a) Reduction in payment of Examination fees and Application fees: Persons with disabil",
+    "latency_sec": 15.6,
+    "should_answer": true,
+    "refused": false,
+    "refusal_correct": true,
+    "retrieval": {
+      "hit_at_k": true,
+      "mrr": 1.0,
+      "precision_at_k": 0.125,
+      "first_hit_rank": 1
+    },
+    "faithfulness": 5,
+    "relevance": 5,
+    "judge_reason": "The answer directly addresses the question and is fully grounded in the context."
+  },
+  {
+    "id": "Q4",
+    "question": "How does the Compendium address reservation for persons with disabilities in admission, and what procedure should institutions follow to implement it?",
+    "answer_preview": "The Compendium addresses reservation for persons with disabilities in admission by providing relaxations and facilities. The following relaxations are given to persons with disabilities in State-aided",
+    "latency_sec": 25.74,
+    "should_answer": true,
+    "refused": false,
+    "refusal_correct": true,
+    "retrieval": {
+      "hit_at_k": true,
+      "mrr": 0.5,
+      "precision_at_k": 0.75,
+      "first_hit_rank": 2
+    },
+    "faithfulness": 5,
+    "relevance": 5,
+    "judge_reason": "The answer accurately reflects the context and directly addresses the question regarding reservation for persons with disabilities in admission."
+  },
+  {
+    "id": "Q5",
+    "question": "What are the rules regarding residential/domicile certificates for students, and who is authorised to issue such certificates for admission-related purposes?",
+    "answer_preview": "The rules regarding residential/domicile certificates for students are as follows:\n\n* The certificate can be issued by the following authorities:\n\t+ District Magistrate\n\t+ Additional District Magistra",
+    "latency_sec": 15.13,
+    "should_answer": true,
+    "refused": false,
+    "refusal_correct": true,
+    "retrieval": {
+      "hit_at_k": true,
+      "mrr": 1.0,
+      "precision_at_k": 0.25,
+      "first_hit_rank": 1
+    },
+    "faithfulness": 5,
+    "relevance": 5,
+    "judge_reason": "The answer accurately reflects the rules and authorities mentioned in the context."
+  },
+  {
+    "id": "Q6",
+    "question": "What guidelines are prescribed for obtaining financial grants for construction of buildings and other infrastructure, and what institutional process is involved?",
+    "answer_preview": "To answer the query, we need to follow the instructions provided. \n\nThe query is: What guidelines are prescribed for obtaining financial grants for construction of buildings and other infrastructure, ",
+    "latency_sec": 31.15,
+    "should_answer": true,
+    "refused": false,
+    "refusal_correct": true,
+    "retrieval": {
+      "hit_at_k": true,
+      "mrr": 1.0,
+      "precision_at_k": 0.125,
+      "first_hit_rank": 1
+    },
+    "faithfulness": 5,
+    "relevance": 5,
+    "judge_reason": "The answer accurately reflects the context and addresses the question directly."
+  },
+  {
+    "id": "Q7",
+    "question": "What does the Compendium require institutions to do in preparation for NAAC assessment and accreditation, and what role does institutional-level preparation play?",
+    "answer_preview": "The provided text does not contain sufficient information to determine the specific requirements for institutional preparation in the context of NAAC assessment and accreditation. However, the text do",
+    "latency_sec": 7.7,
+    "should_answer": true,
+    "refused": true,
+    "refusal_correct": false,
+    "retrieval": {
+      "hit_at_k": true,
+      "mrr": 1.0,
+      "precision_at_k": 0.125,
+      "first_hit_rank": 1
+    },
+    "faithfulness": null,
+    "relevance": null,
+    "judge_reason": "Refusal mismatch — see refusal_correct."
+  },
+  {
+    "id": "Q8",
+    "question": "How did the Compendium address online admission at the undergraduate level, including the circumstances under which the admission period could be extended?",
+    "answer_preview": "To address the query about how the Compendium addressed online admission at the undergraduate level, including the circumstances under which the admission period could be extended, we must refer to th",
+    "latency_sec": 17.05,
+    "should_answer": true,
+    "refused": false,
+    "refusal_correct": true,
+    "retrieval": {
+      "hit_at_k": true,
+      "mrr": 1.0,
+      "precision_at_k": 0.125,
+      "first_hit_rank": 1
+    },
+    "faithfulness": 5,
+    "relevance": 5,
+    "judge_reason": "The answer directly addresses the question about extending the admission period, as mentioned in Source [1]."
+  }
+]

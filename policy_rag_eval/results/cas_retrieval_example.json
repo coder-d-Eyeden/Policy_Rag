@@ -1,0 +1,67 @@
+{
+  "query": "I am an Assistant Librarian in a Government Engineering and Technological College in West Bengal applying for Career Advancement Scheme (CAS) placement into the Senior Scale, and I already hold a Ph.D. degree. What Orientation/Refresher course requirements apply to me, who sits on the Screening Committee for my college, and which three members must be present for the meeting to be valid?",
+  "status": "retrieved",
+  "routing": {
+    "branch": "Edn(T)",
+    "status": "resolved",
+    "reason": "Explicit institution phrase."
+  },
+  "generation_performed": false,
+  "hits": [
+    {
+      "source_id": 1,
+      "file": "compendium_vol_II.pdf",
+      "pdf_page": 187,
+      "printed_page": 162,
+      "go_no": "No. 371(2)Edn(T)/5P-3/99",
+      "go_date": "23-06-2005",
+      "branch_code": "Edn(T)",
+      "attribution_status": "catalog_date_conflict",
+      "metadata_note": "Contents and forwarding endorsements show 2005; first-page extracted header reads 2000. Verify the printed date."
+    },
+    {
+      "source_id": 2,
+      "file": "compendium_vol_II.pdf",
+      "pdf_page": 186,
+      "printed_page": 161,
+      "go_no": "No. 371(2)Edn(T)/5P-3/99",
+      "go_date": "23-06-2005",
+      "branch_code": "Edn(T)",
+      "attribution_status": "catalog_date_conflict",
+      "metadata_note": "Contents and forwarding endorsements show 2005; first-page extracted header reads 2000. Verify the printed date."
+    },
+    {
+      "source_id": 3,
+      "file": "compendium_vol_II.pdf",
+      "pdf_page": 178,
+      "printed_page": 153,
+      "go_no": "629-Edn(T)/(T)5P-5/2000",
+      "go_date": "21-11-2003",
+      "branch_code": "Edn(T)",
+      "attribution_status": "toc_catalog_only",
+      "metadata_note": ""
+    },
+    {
+      "source_id": 4,
+      "file": "compendium_vol_II.pdf",
+      "pdf_page": 194,
+      "printed_page": 169,
+      "go_no": "No. 371(2)Edn(T)/5P-3/99",
+      "go_date": "23-06-2005",
+      "branch_code": "Edn(T)",
+      "attribution_status": "catalog_date_conflict",
+      "metadata_note": "Contents and forwarding endorsements show 2005; first-page extracted header reads 2000. Verify the printed date."
+    },
+    {
+      "source_id": 5,
+      "file": "compendium_vol_II.pdf",
+      "pdf_page": 264,
+      "printed_page": 239,
+      "go_no": "492-Edn(T)/5P-01/13",
+      "go_date": "19-11-2015",
+      "branch_code": "Edn(T)",
+      "attribution_status": "toc_catalog_only",
+      "metadata_note": ""
+    }
+  ]
+}

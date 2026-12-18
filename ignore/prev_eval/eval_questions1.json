@@ -1,0 +1,74 @@
+[
+  {
+    "id": "Q1",
+    "_category": "Recruitment & Appointment",
+    "question": "What are the prescribed recruitment rules for direct recruitment of Assistant Professors in Engineering and Technology faculties, and what qualifications and conditions must institutions follow?",
+    "expected_pdf_pages": [462, 463, 464],
+    "expected_go_keywords": ["Assistant Professor", "Engineering", "Technology", "direct recruitment"],
+    "should_answer": true
+  },
+  {
+    "id": "Q2",
+    "_category": "Recruitment & Appointment",
+    "question": "What rules are prescribed for direct recruitment of Associate Professors and Professors in Engineering and Technology faculties, and how do they differ from the rules for Assistant Professors?",
+    "expected_pdf_pages": [473, 474, 475, 476],
+    "expected_go_keywords": ["Associate Professor", "Professor", "Engineering", "Technology"],
+    "should_answer": true
+  },
+  {
+    "id": "Q3",
+    "_category": "Reservation & Disability",
+    "question": "What provisions does the Compendium make for persons with disabilities in higher educational institutions, and what specific facilities or relaxations should institutions provide?",
+    "expected_pdf_pages": [597, 598],
+    "expected_go_keywords": ["persons with disabilities", "State-aided", "facilities"],
+    "should_answer": true
+  },
+  {
+    "id": "Q4",
+    "_category": "Reservation & Disability",
+    "question": "How does the Compendium address reservation for persons with disabilities in admission, and what procedure should institutions follow to implement it?",
+    "expected_pdf_pages": [562, 563, 564, 565, 566, 567, 568, 569, 570, 571],
+    "expected_go_keywords": ["reservation", "disability", "admission", "procedure"],
+    "should_answer": true
+  },
+  {
+    "id": "Q5",
+    "_category": "Admissions",
+    "question": "What are the rules regarding residential/domicile certificates for students, and who is authorised to issue such certificates for admission-related purposes?",
+    "expected_pdf_pages": [572, 573, 574, 575, 576],
+    "expected_go_keywords": ["residential certificate", "domicile", "issuing authority"],
+    "should_answer": true
+  },
+  {
+    "id": "Q6",
+    "_category": "Grants & Finance",
+    "question": "What guidelines are prescribed for obtaining financial grants for construction of buildings and other infrastructure, and what institutional process is involved?",
+    "expected_pdf_pages": [592, 593],
+    "expected_go_keywords": ["financial grant", "construction", "building", "infrastructure"],
+    "should_answer": true
+  },
+  {
+    "id": "Q7",
+    "_category": "Institutional Policy & Regulation",
+    "question": "What does the Compendium require institutions to do in preparation for NAAC assessment and accreditation, and what role does institutional-level preparation play?",
+    "expected_pdf_pages": [229, 230],
+    "expected_go_keywords": ["NAAC", "accreditation", "assessment"],
+    "should_answer": true
+  },
+  {
+    "id": "Q8",
+    "_category": "Admissions",
+    "question": "How did the Compendium address online admission at the undergraduate level, including the circumstances under which the admission period could be extended?",
+    "expected_pdf_pages": [599],
+    "expected_go_keywords": ["online admission", "undergraduate", "extension"],
+    "should_answer": true
+  },
+  {
+    "id": "Q9",
+    "_category": "Pay",
+    "question": "What is personal pay",
+    "expected_pdf_pages": [288],
+    "expected_go_keywords": ["Pay", "Allowance"],
+    "should_answer": true
+  }
+]
